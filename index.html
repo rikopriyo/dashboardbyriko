@@ -713,6 +713,12 @@
                                 <div class="font-display font-bold text-sm uppercase leading-tight">Riko Priyo</div>
                                 <div class="font-mono text-[9px] font-bold uppercase opacity-70">DKV Student • Surabaya</div>
                                 <div class="mt-1.5 inline-block bg-neo-lime border border-black px-1.5 py-0.5 font-mono text-[8px] font-bold">OPEN FOR COLLAB</div>
+                                <a href="https://rikopriyo.github.io" target="_blank" rel="noopener noreferrer"
+                                   class="group mt-2 inline-flex items-center gap-1.5 bg-neo-purple text-black neo-btn-sm px-2.5 py-1 rounded-md font-mono text-[9px] font-bold uppercase tracking-wide"
+                                   data-cursor="OPEN" aria-label="PORTFOLIO — Buka portofolio Riko Priyo di rikopriyo.github.io">
+                                    <span>PORTFOLIO</span>
+                                    <span class="inline-block transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -837,7 +843,7 @@
                     <span>✦</span>
                     <span class="mx-4">DKV CREATIVE DASHBOARD</span>
                     <span>✦</span>
-                    <span class="mx-4">POMODORO FOCUS TIMER</span>
+                    <span class="mx-4">SOFTMODIFICATION STUDIO</span>
                     <span>✦</span>
                     <span class="mx-4">DEADLINE &amp; PROJECT TRACKER</span>
                     <span>✦</span>
@@ -848,7 +854,7 @@
                     <span>✦</span>
                     <span class="mx-4">DKV CREATIVE DASHBOARD</span>
                     <span>✦</span>
-                    <span class="mx-4">POMODORO FOCUS TIMER</span>
+                    <span class="mx-4">SOFTMODIFICATION STUDIO</span>
                     <span>✦</span>
                     <span class="mx-4">DEADLINE &amp; PROJECT TRACKER</span>
                     <span>✦</span>
@@ -1128,34 +1134,13 @@
                         <section class="bg-neo-card neo-border neo-shadow-lg rounded-xl p-5 sm:p-6" data-reveal>
                             <div class="flex items-center justify-between mb-4">
                                 <h3 class="font-display font-bold text-xl uppercase">TOOLKIT &amp; SKILL MASTERY</h3>
-                                <span class="bg-neo-lime text-black border-2 border-black px-2.5 py-0.5 font-mono text-xs font-bold">6 TOOLS</span>
-                            </div>
-                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="skill-grid">
-                                <div class="skill-tile neo-border neo-shadow-sm rounded-lg p-3 bg-neo-pink text-black" data-reveal>
-                                    <div class="flex items-center justify-between font-mono text-[10px] font-bold"><span>ILLUSTRATOR</span><span>88%</span></div>
-                                    <div class="h-2 bg-white border border-black mt-2"><div class="h-full bg-black" style="width:88%"></div></div>
-                                </div>
-                                <div class="skill-tile neo-border neo-shadow-sm rounded-lg p-3 bg-neo-mint text-black" data-reveal>
-                                    <div class="flex items-center justify-between font-mono text-[10px] font-bold"><span>PHOTOSHOP</span><span>82%</span></div>
-                                    <div class="h-2 bg-white border border-black mt-2"><div class="h-full bg-black" style="width:82%"></div></div>
-                                </div>
-                                <div class="skill-tile neo-border neo-shadow-sm rounded-lg p-3 bg-neo-purple text-black" data-reveal>
-                                    <div class="flex items-center justify-between font-mono text-[10px] font-bold"><span>AFTER EFFECTS</span><span>74%</span></div>
-                                    <div class="h-2 bg-white border border-black mt-2"><div class="h-full bg-black" style="width:74%"></div></div>
-                                </div>
-                                <div class="skill-tile neo-border neo-shadow-sm rounded-lg p-3 bg-neo-blue text-black" data-reveal>
-                                    <div class="flex items-center justify-between font-mono text-[10px] font-bold"><span>FIGMA</span><span>78%</span></div>
-                                    <div class="h-2 bg-white border border-black mt-2"><div class="h-full bg-black" style="width:78%"></div></div>
-                                </div>
-                                <div class="skill-tile neo-border neo-shadow-sm rounded-lg p-3 bg-neo-yellow text-black" data-reveal>
-                                    <div class="flex items-center justify-between font-mono text-[10px] font-bold"><span>BLENDER 3D</span><span>55%</span></div>
-                                    <div class="h-2 bg-white border border-black mt-2"><div class="h-full bg-black" style="width:55%"></div></div>
-                                </div>
-                                <div class="skill-tile neo-border neo-shadow-sm rounded-lg p-3 bg-neo-lime text-black" data-reveal>
-                                    <div class="flex items-center justify-between font-mono text-[10px] font-bold"><span>CORELDRAW</span><span>85%</span></div>
-                                    <div class="h-2 bg-white border border-black mt-2"><div class="h-full bg-black" style="width:85%"></div></div>
+                                <div class="flex items-center gap-2">
+                                    <span id="skill-count" class="bg-neo-lime text-black border-2 border-black px-2.5 py-0.5 font-mono text-xs font-bold">0 TOOLS</span>
+                                    <button id="skill-add-btn" class="bg-neo-card neo-btn-sm px-2.5 py-0.5 font-mono text-xs font-bold border-2 border-[var(--border-color)] rounded-md" aria-label="+ ADD skill baru">+ ADD</button>
                                 </div>
                             </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="skill-grid"></div>
+                            <p class="mt-2 font-mono text-[10px] text-[var(--text-muted)]">Klik nama atau angka untuk mengedit. Perubahan tersimpan otomatis.</p>
                         </section>
 
                     </div>
@@ -1163,11 +1148,11 @@
                     <!-- RIGHT 4 COLS: POMODORO FOCUS STUDIO + YELLOW STICKY NOTEPAD + WORLD CLOCKS -->
                     <div class="lg:col-span-4 space-y-7">
                         
-                        <!-- POMODORO FOCUS TIMER (With Web Audio Chime & Session Counter) -->
+                        <!-- SOFTMODIFICATION STUDIO (With Web Audio Chime & Session Counter) -->
                         <section id="chronometer" class="bg-neo-purple neo-border neo-shadow-lg rounded-xl p-5 text-black" data-reveal>
                             <div class="flex items-center justify-between mb-3">
                                 <span class="font-mono font-bold text-xs uppercase bg-white border-2 border-black px-2.5 py-0.5 shadow-[2px_2px_0px_#000]">
-                                    🍅 POMODORO STUDIO
+                                    🛠 SOFTMODIFICATION STUDIO
                                 </span>
                                 <span class="font-mono text-xs font-bold bg-neo-lime border-2 border-black px-2 py-0.5" role="status" aria-live="polite">
                                     SESSIONS: <span id="pomo-sessions">0</span>
@@ -1407,6 +1392,149 @@
 
         function saveTasks() {
             localStorage.setItem(STORAGE_TASKS_KEY, JSON.stringify(tasks));
+        }
+
+        // ==================== SKILLS / TOOLKIT (editable) ====================
+        const STORAGE_SKILLS_KEY = 'riko_time_os_skills_v1';
+        const SKILL_COLORS = ['bg-neo-pink', 'bg-neo-mint', 'bg-neo-purple', 'bg-neo-blue', 'bg-neo-yellow', 'bg-neo-lime'];
+
+        function defaultSkills() {
+            return [
+                { id: 's1', name: 'ILLUSTRATOR', pct: 88 },
+                { id: 's2', name: 'PHOTOSHOP', pct: 82 },
+                { id: 's3', name: 'AFTER EFFECTS', pct: 74 },
+                { id: 's4', name: 'FIGMA', pct: 78 },
+                { id: 's5', name: 'BLENDER 3D', pct: 55 },
+                { id: 's6', name: 'CORELDRAW', pct: 85 }
+            ].map((s, i) => ({ ...s, color: SKILL_COLORS[i % SKILL_COLORS.length] }));
+        }
+
+        function loadSkills() {
+            try {
+                const raw = localStorage.getItem(STORAGE_SKILLS_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length) {
+                        return parsed.map((s, i) => ({
+                            id: s.id || ('s' + Date.now() + i),
+                            name: String(s.name || 'SKILL').toUpperCase(),
+                            pct: Math.max(0, Math.min(100, Number(s.pct) || 0)),
+                            color: s.color || SKILL_COLORS[i % SKILL_COLORS.length]
+                        }));
+                    }
+                }
+            } catch (e) {}
+            const d = defaultSkills();
+            localStorage.setItem(STORAGE_SKILLS_KEY, JSON.stringify(d));
+            return d;
+        }
+
+        let skills = loadSkills();
+
+        function saveSkills() {
+            localStorage.setItem(STORAGE_SKILLS_KEY, JSON.stringify(skills));
+        }
+
+        function renderSkills() {
+            const grid = document.getElementById('skill-grid');
+            const countEl = document.getElementById('skill-count');
+            if (!grid) return;
+            grid.innerHTML = '';
+            skills.forEach((skill, idx) => {
+                const tile = document.createElement('div');
+                tile.className = `skill-tile neo-border neo-shadow-sm rounded-lg p-3 ${skill.color} text-black`;
+                tile.dataset.skillId = skill.id;
+                tile.dataset.reveal = '';
+
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between gap-2 font-mono text-[10px] font-bold';
+
+                const nameInput = document.createElement('input');
+                nameInput.type = 'text';
+                nameInput.value = skill.name;
+                nameInput.className = 'bg-transparent border-0 outline-none font-mono text-[10px] font-bold uppercase w-full min-w-0 focus:ring-1 focus:ring-black rounded px-1';
+                nameInput.setAttribute('aria-label', 'Nama skill');
+                nameInput.addEventListener('change', () => {
+                    skill.name = nameInput.value.trim().toUpperCase() || skill.name;
+                    nameInput.value = skill.name;
+                    saveSkills();
+                });
+
+                const pctWrap = document.createElement('div');
+                pctWrap.className = 'flex items-center gap-1 shrink-0';
+
+                const pctInput = document.createElement('input');
+                pctInput.type = 'number';
+                pctInput.min = '0';
+                pctInput.max = '100';
+                pctInput.value = skill.pct;
+                pctInput.className = 'w-10 bg-white/70 border border-black rounded px-1 text-center font-mono text-[10px] font-bold';
+                pctInput.setAttribute('aria-label', 'Persentase skill');
+
+                const pctLabel = document.createElement('span');
+                pctLabel.textContent = '%';
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.textContent = '×';
+                delBtn.className = 'w-5 h-5 rounded border border-black bg-neo-pink text-black font-mono text-xs font-bold flex items-center justify-center ml-1';
+                delBtn.setAttribute('aria-label', 'Hapus skill ' + skill.name);
+                delBtn.addEventListener('click', () => {
+                    skills = skills.filter(s => s.id !== skill.id);
+                    saveSkills();
+                    renderSkills();
+                });
+
+                pctWrap.appendChild(pctInput);
+                pctWrap.appendChild(pctLabel);
+                pctWrap.appendChild(delBtn);
+
+                row.appendChild(nameInput);
+                row.appendChild(pctWrap);
+
+                const bar = document.createElement('div');
+                bar.className = 'h-2 bg-white border border-black mt-2 overflow-hidden';
+                const fill = document.createElement('div');
+                fill.className = 'h-full bg-black transition-all duration-300';
+                fill.style.width = skill.pct + '%';
+                bar.appendChild(fill);
+
+                pctInput.addEventListener('input', () => {
+                    const v = Math.max(0, Math.min(100, Number(pctInput.value) || 0));
+                    skill.pct = v;
+                    fill.style.width = v + '%';
+                });
+                pctInput.addEventListener('change', () => {
+                    const v = Math.max(0, Math.min(100, Number(pctInput.value) || 0));
+                    skill.pct = v;
+                    pctInput.value = v;
+                    fill.style.width = v + '%';
+                    saveSkills();
+                });
+
+                tile.appendChild(row);
+                tile.appendChild(bar);
+                grid.appendChild(tile);
+            });
+
+            if (countEl) countEl.textContent = skills.length + ' TOOLS';
+
+            const addBtn = document.getElementById('skill-add-btn');
+            if (addBtn && !addBtn.dataset.bound) {
+                addBtn.dataset.bound = '1';
+                addBtn.addEventListener('click', () => {
+                    const color = SKILL_COLORS[skills.length % SKILL_COLORS.length];
+                    const newSkill = { id: 's' + Date.now(), name: 'NEW SKILL', pct: 50, color };
+                    skills.push(newSkill);
+                    saveSkills();
+                    renderSkills();
+                    const lastTile = grid.lastElementChild;
+                    const input = lastTile && lastTile.querySelector('input[type="text"]');
+                    if (input) { input.focus(); input.select(); }
+                });
+            }
+
+            observeReveals(grid);
         }
 
         // Pomodoro State
@@ -2478,6 +2606,7 @@
             updateDateInspector(selectedDate);
             renderSelectedDateAgenda();
             renderMasterDashboard();
+            renderSkills();
             updatePomodoroDisplay();
             observeReveals();
             initCursor();
