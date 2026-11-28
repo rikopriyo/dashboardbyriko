@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Thumbnail tugas sekolah dan presentasi">
+  <rect width="800" height="450" fill="#9E8CFC"/>
+  <rect x="40" y="40" width="720" height="370" fill="none" stroke="#0A0A0A" stroke-width="8"/>
+  <g transform="translate(90 100)">
+    <rect width="200" height="250" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="8"/>
+    <path d="M100 0v250" stroke="#0A0A0A" stroke-width="8"/>
+    <path d="M26 60h48M26 96h48M26 132h48M126 60h48M126 96h48M126 132h48" stroke="#0A0A0A" stroke-width="6"/>
+  </g>
+  <g transform="translate(340 130)">
+    <rect width="360" height="220" fill="#B5F0C8" stroke="#0A0A0A" stroke-width="8"/>
+    <rect x="28" y="30" width="180" height="22" fill="#0A0A0A"/>
+    <rect x="28" y="72" width="300" height="10" fill="#0A0A0A" opacity="0.5"/>
+    <rect x="28" y="96" width="240" height="10" fill="#0A0A0A" opacity="0.5"/>
+    <rect x="28" y="120" width="280" height="10" fill="#0A0A0A" opacity="0.5"/>
+    <circle cx="300" cy="170" r="30" fill="#FDE047" stroke="#0A0A0A" stroke-width="6"/>
+  </g>
+  <g transform="rotate(5 640 90)">
+    <rect x="560" y="60" width="120" height="60" fill="#FDE047" stroke="#0A0A0A" stroke-width="6"/>
+    <text x="620" y="100" font-family="monospace" font-size="28" font-weight="700" text-anchor="middle" fill="#0A0A0A">A+</text>
+  </g>
+</svg>
