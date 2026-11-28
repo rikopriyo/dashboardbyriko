@@ -1,0 +1,2495 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIKO PRIYO // TIME OS — Neobrutalist Digital Date & Clock</title>
+
+    <!-- ==================== SEO & SOCIAL ==================== -->
+    <meta name="description" content="Dashboard kreatif Riko Priyo: jam digital live, kalender tugas interaktif, pomodoro focus timer, dan project tracker untuk workflow DKV dalam satu TIME OS.">
+    <meta name="author" content="Riko Priyo">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://rikopriyo.dev/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RIKO PRIYO // TIME OS">
+    <meta property="og:title" content="RIKO PRIYO // TIME OS — Creative Dashboard">
+    <meta property="og:description" content="Jam digital live, kalender tugas interaktif, pomodoro timer, dan project tracker untuk workflow DKV.">
+    <meta property="og:url" content="https://rikopriyo.dev/">
+    <meta property="og:image" content="https://rikopriyo.dev/assets/ceasar-riko.jpg">
+    <meta property="og:image:width" content="400">
+    <meta property="og:image:height" content="400">
+    <meta property="og:locale" content="id_ID">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="RIKO PRIYO // TIME OS — Creative Dashboard">
+    <meta name="twitter:description" content="Jam digital live, kalender tugas interaktif, pomodoro timer, dan project tracker untuk workflow DKV.">
+    <meta name="twitter:image" content="https://rikopriyo.dev/assets/ceasar-riko.jpg">
+
+    <!-- Favicon SVG Inline -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23B4F43E' stroke='%23000' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='monospace' font-size='36' font-weight='700' text-anchor='middle' fill='%23000'%3ER%3C/text%3E%3C/svg%3E">
+
+    <!-- Warna address bar browser (mengikuti tema) -->
+    <meta name="theme-color" content="#F9F9F6">
+
+    <!-- JSON-LD Person -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Riko Priyo",
+      "alternateName": "Riko Priyo Susantio",
+      "jobTitle": "DKV Student & Creative Designer",
+      "description": "Siswa DKV di Surabaya yang fokus pada desain grafis, UI/UX, motion, dan ilustrasi.",
+      "url": "https://rikopriyo.dev/",
+      "image": "https://rikopriyo.dev/assets/ceasar-riko.jpg",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Surabaya",
+        "addressRegion": "East Java",
+        "addressCountry": "ID"
+      },
+      "knowsAbout": ["Graphic Design", "UI/UX Design", "Motion Design", "Illustration", "Typography"],
+      "knowsLanguage": ["id", "en"]
+    }
+    </script>
+
+    <!-- Preload foto hero (LCP) -->
+    <link rel="preload" as="image" href="assets/ceasar-riko.jpg" fetchpriority="high">
+
+    <noscript>
+        <style>
+            [data-reveal] { opacity: 1 !important; transform: none !important; }
+            .hero-rise { opacity: 1 !important; transform: none !important; }
+        </style>
+    </noscript>
+
+    <!-- Terapkan tema sebelum paint agar tidak flash -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('riko_time_os_theme');
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var dark = saved ? saved === 'dark' : prefersDark;
+                document.documentElement.classList.toggle('dark', dark);
+                document.documentElement.classList.add('reveal-ready');
+                var meta = document.querySelector('meta[name="theme-color"]');
+                if (meta) meta.setAttribute('content', dark ? '#121212' : '#F9F9F6');
+            } catch (e) {}
+        })();
+    </script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Space Grotesk & Space Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.tailwindcss.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['Space Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Neobrutalist Design Tokens */
+        :root {
+            --bg-main: #F9F9F6;
+            --bg-card: #FFFFFF;
+            --text-main: #0A0A0A;
+            --text-muted: #404040;
+            --border-color: #000000;
+            --shadow-color: #000000;
+
+            /* Reference Portfolio Accent Colors */
+            --neo-lime: #B4F43E;
+            --neo-pink: #F88B9D;
+            --neo-yellow: #FDE047;
+            --neo-mint: #B5F0C8;
+            --neo-purple: #9E8CFC;
+            --neo-blue: #93C5FD;
+        }
+
+        html.dark {
+            --bg-main: #121212;
+            --bg-card: #1E1E1E;
+            --text-main: #F9F9F6;
+            --text-muted: #D4D4D4;
+            --border-color: #F9F9F6;
+            --shadow-color: #000000;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: 'Space Grotesk', sans-serif;
+            transition: background-color 0.25s ease, color 0.25s ease;
+            overflow-x: hidden;
+        }
+
+        /* Core Neobrutalism Borders & Hard Shadows */
+        .neo-border {
+            border: 2.5px solid var(--border-color);
+        }
+
+        .neo-shadow {
+            box-shadow: 4px 4px 0px var(--shadow-color);
+        }
+
+        .neo-shadow-lg {
+            box-shadow: 6px 6px 0px var(--shadow-color);
+        }
+
+        .neo-shadow-sm {
+            box-shadow: 2.5px 2.5px 0px var(--shadow-color);
+        }
+
+        /* Tactile Push Button Effect */
+        .neo-btn {
+            border: 2.5px solid var(--border-color);
+            box-shadow: 4px 4px 0px var(--shadow-color);
+            transition: transform 0.12s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.12s cubic-bezier(0.2, 0, 0, 1);
+            cursor: pointer;
+        }
+
+        .neo-btn:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px var(--shadow-color);
+        }
+
+        .neo-btn:active {
+            transform: translate(4px, 4px);
+            box-shadow: 0px 0px 0px var(--shadow-color);
+        }
+
+        .neo-btn-sm {
+            border: 2px solid var(--border-color);
+            box-shadow: 2.5px 2.5px 0px var(--shadow-color);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+            cursor: pointer;
+        }
+
+        .neo-btn-sm:hover {
+            transform: translate(1.5px, 1.5px);
+            box-shadow: 1px 1px 0px var(--shadow-color);
+        }
+
+        .neo-btn-sm:active {
+            transform: translate(2.5px, 2.5px);
+            box-shadow: 0px 0px 0px var(--shadow-color);
+        }
+
+        /* Color Block Helpers (Always dark text #0A0A0A on vibrant pastel/neon blocks for crisp contrast) */
+        .bg-neo-lime { background-color: var(--neo-lime); color: #0A0A0A; }
+        .bg-neo-pink { background-color: var(--neo-pink); color: #0A0A0A; }
+        .bg-neo-yellow { background-color: var(--neo-yellow); color: #0A0A0A; }
+        .bg-neo-mint { background-color: var(--neo-mint); color: #0A0A0A; }
+        .bg-neo-purple { background-color: var(--neo-purple); color: #0A0A0A; }
+        .bg-neo-blue { background-color: var(--neo-blue); color: #0A0A0A; }
+        .bg-neo-card { background-color: var(--bg-card); color: var(--text-main); }
+
+        /* Sticky Tape Decoration (Matching Portfolio Photo Frame) */
+        .neo-tape {
+            background-color: rgba(253, 224, 71, 0.92);
+            border: 2px solid #000000;
+            box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.35);
+            position: absolute;
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        /* Infinite Marquee Ticker */
+        .marquee-wrapper {
+            overflow: hidden;
+            white-space: nowrap;
+            display: flex;
+        }
+
+        .marquee-track {
+            display: flex;
+            flex-shrink: 0;
+            align-items: center;
+            animation: marqueeScroll 26s linear infinite;
+        }
+
+        .marquee-wrapper:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Subtle Graph Paper Texture on Hero Panel */
+        .dot-pattern {
+            background-image: radial-gradient(#000000 1.2px, transparent 1.2px);
+            background-size: 16px 16px;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-main);
+            border-left: 2.5px solid var(--border-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--neo-lime);
+            border: 2px solid #000000;
+        }
+
+        /* ============================================================
+           MOTION SYSTEM
+           ============================================================ */
+        :root {
+            --ease-out: cubic-bezier(0.22, 0.85, 0.24, 1);
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 5.5rem;
+        }
+
+        /* Focus ring lime untuk keyboard */
+        :focus-visible {
+            outline: 3px solid var(--neo-lime);
+            outline-offset: 3px;
+        }
+
+        /* ---------- Hero rise-in ---------- */
+        .hero-rise {
+            opacity: 0;
+            transform: translateY(26px);
+            animation: heroRise 600ms var(--ease-out) forwards;
+        }
+        .hero-rise.d1 { animation-delay: 50ms; }
+        .hero-rise.d2 { animation-delay: 140ms; }
+        @keyframes heroRise {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ---------- Scroll reveal ---------- */
+        html.reveal-ready [data-reveal] {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 550ms var(--ease-out), transform 550ms var(--ease-out);
+            transition-delay: var(--reveal-delay, 0ms);
+        }
+        html.reveal-ready [data-reveal].is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ---------- Project card: lift, tilt, press, image zoom ---------- */
+        .project-card {
+            transform: translateY(var(--lift, 0)) scale(var(--press, 1));
+            transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+            cursor: pointer;
+        }
+        .project-card:hover { --lift: -4px; }
+        .project-card:active { --press: 0.985; transition-duration: 120ms; }
+        .project-card:focus-visible { outline: 3px solid var(--neo-lime); outline-offset: 3px; }
+
+        .tilt {
+            transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+            transition: transform 180ms var(--ease-out);
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+
+        .project-img {
+            transition: transform 500ms var(--ease-out);
+        }
+        .project-card:hover .project-img,
+        .project-card:focus-visible .project-img {
+            transform: scale(1.05);
+        }
+
+        .zoom-hint {
+            opacity: 0;
+            transform: translateY(4px);
+            transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+        }
+        .project-card:hover .zoom-hint,
+        .project-card:focus-visible .zoom-hint {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ---------- Skill tile ---------- */
+        .skill-tile {
+            transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+        }
+        .skill-tile:hover {
+            transform: translateY(-3px);
+            box-shadow: 6px 6px 0 var(--shadow-color);
+        }
+
+        /* ---------- Brutal button (hover −2px / klik +2px) ---------- */
+        .neo-btn:hover,
+        .neo-btn-sm:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--shadow-color);
+        }
+        .neo-btn:active,
+        .neo-btn-sm:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 var(--shadow-color);
+        }
+
+        /* ---------- Polaroid ---------- */
+        .polaroid {
+            transform: rotate(-1.5deg);
+            transition: transform 350ms var(--ease-out), box-shadow 350ms var(--ease-out);
+        }
+        .polaroid:hover {
+            transform: rotate(0deg) translateY(-8px);
+            box-shadow: 10px 12px 0 var(--shadow-color);
+        }
+
+        /* ---------- OS folder ---------- */
+        .os-folder {
+            transform: rotate(var(--rot, 0deg));
+            transition: transform 320ms var(--ease-spring);
+        }
+        .os-folder:hover {
+            transform: translateY(-5px) scale(1.06) rotate(var(--rot, 0deg));
+        }
+
+        /* ---------- Nav underline ---------- */
+        .nav-link {
+            position: relative;
+            padding-bottom: 2px;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -4px;
+            height: 2.5px;
+            background: currentColor;
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform 250ms var(--ease-out);
+        }
+        .nav-link:hover::after,
+        .nav-link[aria-current="page"]::after {
+            transform: scaleX(1);
+        }
+
+        /* ---------- Marquee 34s ---------- */
+        .marquee-track {
+            animation-duration: 34s;
+        }
+
+        /* ---------- Modal ---------- */
+        .modal {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 200ms ease, visibility 200ms ease;
+        }
+        .modal.is-open {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-panel {
+            transform: translateY(12px) scale(0.96);
+            transition: transform 300ms var(--ease-spring);
+        }
+        .modal.is-open .modal-panel {
+            transform: translateY(0) scale(1);
+        }
+
+        /* ---------- Theme switch ---------- */
+        .theme-icon.pop {
+            animation: iconPop 500ms var(--ease-spring);
+        }
+        @keyframes iconPop {
+            0% { transform: scale(0.4) rotate(-50deg); opacity: 0.3; }
+            60% { transform: scale(1.14) rotate(8deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0); opacity: 1; }
+        }
+
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+            animation: none;
+            mix-blend-mode: normal;
+        }
+        ::view-transition-new(root) {
+            animation: themeReveal 520ms var(--ease-out);
+        }
+        @keyframes themeReveal {
+            from { clip-path: circle(0 at var(--tx, 50%) var(--ty, 50%)); }
+            to { clip-path: circle(var(--tr, 150vmax) at var(--tx, 50%) var(--ty, 50%)); }
+        }
+        .theme-fade-fallback {
+            animation: themeFade 320ms ease;
+        }
+        @keyframes themeFade {
+            from { opacity: 0.35; }
+            to { opacity: 1; }
+        }
+
+        /* ---------- Custom cursor ---------- */
+        #cursor-ring {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 20px;
+            height: 20px;
+            border: 2.5px solid var(--text-main);
+            border-radius: 9999px;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+            transition: width 160ms var(--ease-out), height 160ms var(--ease-out),
+                        border-color 160ms var(--ease-out), background-color 160ms var(--ease-out),
+                        opacity 160ms var(--ease-out);
+            opacity: 0;
+            will-change: transform;
+        }
+        #cursor-ring.is-active { opacity: 1; }
+        #cursor-ring.is-hover {
+            width: 28px;
+            height: 28px;
+            border-color: var(--neo-lime);
+            background-color: color-mix(in srgb, var(--neo-lime) 22%, transparent);
+        }
+        #cursor-ring.is-down {
+            width: 14px;
+            height: 14px;
+            border-color: #FDE047;
+            background-color: color-mix(in srgb, #FDE047 35%, transparent);
+        }
+        #cursor-label {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 9999;
+            pointer-events: none;
+            padding: 2px 6px;
+            font-family: 'Space Mono', monospace;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: #0A0A0A;
+            background: var(--neo-lime);
+            border: 2px solid #0A0A0A;
+            opacity: 0;
+            transition: opacity 160ms var(--ease-out);
+            white-space: nowrap;
+            will-change: transform;
+        }
+        #cursor-label.show { opacity: 1; }
+        @media (hover: hover) and (pointer: fine) {
+            html.cursor-ready,
+            html.cursor-ready * { cursor: none !important; }
+        }
+
+        /* ---------- Back to top ---------- */
+        #back-to-top {
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+        }
+        #back-to-top.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* ---------- Skip link ---------- */
+        .skip-link {
+            position: fixed;
+            top: 0;
+            left: 1rem;
+            z-index: 10000;
+            transform: translateY(-120%);
+            transition: transform 180ms var(--ease-out);
+        }
+        .skip-link:focus {
+            transform: translateY(0);
+            outline: 3px solid var(--neo-lime);
+            outline-offset: 3px;
+        }
+
+        /* Icon tema mengikuti kelas .dark sejak paint pertama (anti-flash) */\n        html.dark #icon-moon { display: none !important; }\n        html.dark #icon-sun { display: block !important; }\n        html:not(.dark) #icon-sun { display: none !important; }\n        html:not(.dark) #icon-moon { display: block !important; }\n\n        /* ---------- Hormati preferensi reduced motion ---------- */
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.001ms !important;
+            }
+            html.reveal-ready [data-reveal] { opacity: 1; transform: none; }
+            #cursor-ring, #cursor-label { display: none; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#B4F43E] selection:text-black">
+
+    <!-- Skip link (muncul saat fokus keyboard) -->
+    <a href="#top" class="skip-link bg-neo-lime border-[2.5px] border-black px-4 py-2 font-mono text-xs font-bold uppercase text-black shadow-[3px_3px_0px_#000]">
+        ⏭ SKIP TO CONTENT
+    </a>
+
+    <!-- Custom cursor -->
+    <div id="cursor-ring" aria-hidden="true"></div>
+    <div id="cursor-label" aria-hidden="true"></div>
+
+    <!-- Back to top (muncul setelah scroll > 700px) -->
+    <button id="back-to-top" data-cursor="TOP" onclick="scrollToSection('top')" aria-label="Kembali ke atas halaman"
+            class="fixed bottom-5 right-5 z-[70] bg-neo-lime neo-btn-sm w-12 h-12 rounded-lg font-mono text-lg font-bold text-black flex items-center justify-center">
+        ↑
+    </button>
+
+    <!-- Toast Feedback (Neobrutalist Style) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-200 pointer-events-none">
+        <div class="bg-neo-lime neo-border neo-shadow px-4 py-2.5 rounded-lg font-mono text-xs sm:text-sm font-bold flex items-center gap-2.5 text-black">
+            <span class="w-2.5 h-2.5 rounded-full bg-black inline-block"></span>
+            <span id="toast-text">TIMESTAMP COPIED!</span>
+        </div>
+    </div>
+
+    <!-- TOP STICKY NAVBAR (Matching Portfolio Reference) -->
+    <header class="sticky top-0 z-40 bg-neo-card border-b-[2.5px] border-[var(--border-color)]">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+            
+            <!-- Left Brand Pill (Lime Green with Black Dot) -->
+            <a href="#top" class="bg-neo-lime neo-btn-sm px-3 py-1.5 rounded-md font-mono font-bold text-xs sm:text-sm tracking-tight flex items-center gap-2 shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-black inline-block"></span>
+                <span>RIKO PRIYO <span class="hidden sm:inline">// TIME OS</span></span>
+            </a>
+
+            <!-- Center Navigation Links (Jump to Sections) -->
+            <nav class="hidden md:flex items-center gap-6 font-mono text-xs font-bold tracking-wider uppercase" aria-label="Navigasi utama">
+                <a href="#live-clock" class="nav-link" data-nav="live-clock" aria-current="page">LIVE CLOCK</a>
+                <a href="#calendar-section" class="nav-link" data-nav="calendar-section">CALENDAR</a>
+                <a href="#creative-dashboard" class="nav-link" data-nav="creative-dashboard">DASHBOARD</a>
+                <a href="#chronometer" class="nav-link" data-nav="chronometer">POMODORO</a>
+            </nav>
+
+            <!-- Right Controls: Dark Mode Moon Button & Quick Add Event CTA -->
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <!-- Crescent Moon Dark Mode Toggle -->
+                <button id="theme-toggle" class="bg-neo-card neo-btn-sm w-9 h-9 rounded-md flex items-center justify-center" data-cursor="THEME" aria-label="Aktifkan mode gelap" aria-pressed="false" title="Ganti Mode Gelap / Terang">
+                    <!-- Moon Icon (Shown in Light Mode) -->
+                    <svg id="icon-moon" class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <!-- Sun Icon (Shown in Dark Mode) -->
+                    <svg id="icon-sun" class="w-4 h-4 hidden stroke-current" fill="none" stroke-width="2.5" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+
+                <!-- Purple Quick Add Event Button -->
+                <button onclick="focusQuickAdd()" class="bg-neo-purple neo-btn-sm px-3 py-1.5 rounded-md font-mono font-bold text-[11px] sm:text-xs flex items-center gap-1.5">
+                    <span>+ ADD TASK</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN HERO SPLIT SECTION (Exact Layout Inspiration from Portfolio Reference) -->
+    <main id="top" class="flex-grow">
+        <div class="max-w-7xl mx-auto border-x-[2.5px] border-[var(--border-color)]">
+            
+            <!-- TOP SPLIT HERO: Left Pink Coral Panel + Right Main Content -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 border-b-[2.5px] border-[var(--border-color)]">
+                
+                <!-- LEFT HERO PANEL: Coral Pink (#F88B9D) with Mini OS Window, Yellow Tape & Floating Folders -->
+                <section class="lg:col-span-5 bg-neo-pink dot-pattern p-6 sm:p-10 lg:border-r-[2.5px] border-b-[2.5px] lg:border-b-0 border-[var(--border-color)] flex items-center justify-center relative min-h-[420px]">
+                    
+                    <!-- Wrapper for Window + Floating Desktop Folder Icons -->
+                    <div class="relative w-full max-w-[330px] my-4">
+                        
+                        <!-- Yellow Sticky Tape Top-Left -->
+                        <div class="neo-tape w-20 h-6 -top-3 -left-5 -rotate-12"></div>
+                        <!-- Yellow Sticky Tape Bottom-Right -->
+                        <div class="neo-tape w-16 h-5 -bottom-2.5 right-6 rotate-6"></div>
+
+                        <!-- Floating OS Folder 1 (Top Right - Mint Green) -->
+                        <div class="os-folder absolute -top-5 -right-5 z-20 flex flex-col items-center cursor-pointer" style="--rot: 3deg" onclick="scrollToSection('calendar-section')" title="Buka Kalender" data-cursor="OPEN">
+                            <div class="w-12 h-9 bg-neo-mint border-[2px] border-black rounded-sm shadow-[3px_3px_0px_#000] relative flex items-center justify-center">
+                                <div class="w-5 h-2 bg-neo-mint border-t-[2px] border-x-[2px] border-black -top-2 left-[-2px] absolute rounded-t-sm"></div>
+                                <span class="font-mono text-[10px] font-bold">CAL</span>
+                            </div>
+                            <span class="mt-1 px-1.5 py-0.2 bg-white border border-black font-mono text-[9px] font-bold shadow-[1.5px_1.5px_0px_#000]">date_26</span>
+                        </div>
+
+                        <!-- Floating OS Folder 2 (Bottom Left - Lime Green) -->
+                        <div class="os-folder absolute -bottom-5 -left-5 z-20 flex flex-col items-center cursor-pointer" style="--rot: -6deg" onclick="scrollToSection('creative-dashboard')" title="Buka Creative Dashboard" data-cursor="OPEN">
+                            <div class="w-12 h-9 bg-neo-lime border-[2px] border-black rounded-sm shadow-[3px_3px_0px_#000] relative flex items-center justify-center">
+                                <div class="w-5 h-2 bg-neo-lime border-t-[2px] border-x-[2px] border-black -top-2 left-[-2px] absolute rounded-t-sm"></div>
+                                <span class="font-mono text-[10px] font-bold">DASH</span>
+                            </div>
+                            <span class="mt-1 px-1.5 py-0.2 bg-white border border-black font-mono text-[9px] font-bold shadow-[1.5px_1.5px_0px_#000]">board</span>
+                        </div>
+
+                        <!-- Floating OS Folder 3 (Middle Right - Yellow) -->
+                        <div class="os-folder absolute top-1/2 -right-6 -translate-y-1/2 z-20 hidden sm:flex flex-col items-center cursor-pointer" style="--rot: 6deg" onclick="copyTimestamp('iso')" title="Salin Tanggal ISO" data-cursor="DETAILS">
+                            <div class="w-11 h-8 bg-neo-yellow border-[2px] border-black rounded-sm shadow-[3px_3px_0px_#000] relative flex items-center justify-center">
+                                <div class="w-4 h-1.5 bg-neo-yellow border-t-[2px] border-x-[2px] border-black -top-1.5 left-[-2px] absolute rounded-t-sm"></div>
+                                <span class="font-mono text-[9px] font-bold">ISO</span>
+                            </div>
+                            <span class="mt-1 px-1.5 py-0.2 bg-white border border-black font-mono text-[9px] font-bold shadow-[1.5px_1.5px_0px_#000]">copy.sh</span>
+                        </div>
+
+                        <!-- Main Polaroid / Mini Browser Date Card -->
+                        <div class="polaroid bg-white border-[3px] border-black shadow-[7px_7px_0px_#000000] rounded-md overflow-hidden text-black" data-reveal>
+                            <!-- Browser Window Top Bar -->
+                            <div class="bg-white border-b-[2.5px] border-black px-3 py-2 flex items-center justify-between">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-neo-pink border border-black"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-neo-yellow border border-black"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-neo-lime border border-black"></span>
+                                </div>
+                                <span class="font-mono text-[10px] font-bold text-neutral-700">today_date.widget</span>
+                                <span class="font-mono text-[10px] font-bold">×</span>
+                            </div>
+
+                            <!-- Artistic Date Poster Inside Frame -->
+                            <div class="p-5 bg-[#FFFDF7] flex flex-col items-center text-center relative">
+                                <!-- Top Tag -->
+                                <div class="w-full flex items-center justify-between font-mono text-[11px] font-bold border-b-2 border-dashed border-black pb-2 mb-3">
+                                    <span id="hero-month-short" class="bg-neo-purple px-2 py-0.5 border border-black">NOV 2026</span>
+                                    <span id="hero-weather" class="flex items-center gap-1">☀️ 31°C SBY</span>
+                                </div>
+
+                                <!-- Day of Week Banner -->
+                                <div id="hero-day-name" class="font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight bg-neo-lime px-3 py-0.5 border-2 border-black shadow-[3px_3px_0px_#000] -rotate-1 mb-2">
+                                    SABTU
+                                </div>
+
+                                <!-- Giant Date Number -->
+                                <div id="hero-date-number" class="font-display font-bold text-[104px] sm:text-[118px] leading-none tracking-tighter text-black select-none my-1" style="text-shadow: 4px 4px 0px #FDE047;">
+                                    28
+                                </div>
+
+                                <!-- Bottom Handwritten / Polaroid Caption -->
+                                <div class="w-full pt-3 mt-1 border-t-2 border-black flex items-center justify-between font-mono text-xs">
+                                    <div class="text-left">
+                                        <div id="hero-full-month" class="font-bold uppercase">NOVEMBER 2026</div>
+                                        <div id="hero-day-en" class="text-[10px] text-neutral-600">Saturday • DKV Edition</div>
+                                    </div>
+                                    <div id="hero-moon-phase" class="bg-neutral-900 text-white px-2 py-1 rounded text-[10px] font-bold" title="Fase Bulan Hari Ini">
+                                        🌖 Waning
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hero Portrait Polaroid (foto hero, di-preload) -->
+                        <div class="polaroid mt-6 bg-white border-[3px] border-black shadow-[6px_6px_0px_#000] rounded-md p-2.5 flex items-center gap-3 text-black" data-cursor="DETAILS">
+                            <img src="assets/ceasar-riko.jpg" alt="Foto Riko Priyo, siswa DKV Surabaya"
+                                 width="76" height="76" fetchpriority="high" decoding="async"
+                                 class="w-[76px] h-[76px] shrink-0 object-cover border-2 border-black rounded bg-neo-mint">
+                            <div class="min-w-0">
+                                <div class="font-display font-bold text-sm uppercase leading-tight">Riko Priyo</div>
+                                <div class="font-mono text-[9px] font-bold uppercase opacity-70">DKV Student • Surabaya</div>
+                                <div class="mt-1.5 inline-block bg-neo-lime border border-black px-1.5 py-0.5 font-mono text-[8px] font-bold">OPEN FOR COLLAB</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- RIGHT HERO PANEL: Title Header + Vibrant Yellow Main Clock Card + Action Row -->
+                <section id="live-clock" class="lg:col-span-7 p-5 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
+                    
+                    <!-- Top Identity Header (Matching "PORTFOLIO 2026 // BASED IN SURABAYA" + Big Title) -->
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="inline-block bg-neo-purple neo-border neo-shadow-sm px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider">
+                                CHRONOS 2026 // SURABAYA, ID • WIB
+                            </span>
+                            <span id="hero-active-tasks-badge" class="inline-block bg-neo-mint neo-border neo-shadow-sm px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider cursor-pointer" onclick="scrollToSection('creative-dashboard')">
+                                0 ACTIVE TASKS TODAY
+                            </span>
+                        </div>
+                        <h1 class="hero-rise d1 font-display font-bold text-3xl sm:text-5xl tracking-tight uppercase leading-[1.05]">
+                            TIME &amp; CREATIVE DASHBOARD
+                        </h1>
+                        <p class="hero-rise d2 font-mono text-xs sm:text-sm font-bold text-[var(--text-muted)] uppercase tracking-wide mt-1.5">
+                            DKV WORKFLOW STUDIO // SYNCED CALENDAR &amp; TASK OS
+                        </p>
+                    </div>
+
+                    <!-- VIBRANT YELLOW MAIN CARD (#FDE047 - Like 'ABOUT ME' Card in Reference) -->
+                    <div class="bg-neo-yellow neo-border neo-shadow-lg rounded-xl p-5 sm:p-6 relative">
+                        <!-- Card Header Bar -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b-2 border-black">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-black animate-ping"></span>
+                                <span class="font-mono font-bold text-xs sm:text-sm uppercase tracking-wider">CURRENT TIME // LIVE</span>
+                            </div>
+                            <!-- Nameplate Badge (Like 'Ceasar Riko Priyo Susantio' white pill in reference) -->
+                            <div id="live-status-pill" class="bg-white border-2 border-black px-2.5 py-0.5 font-mono text-[11px] font-bold shadow-[2px_2px_0px_#000]">
+                                ⚡ CREATIVE FLOW MODE
+                            </div>
+                        </div>
+
+                        <!-- Super Crisp Giant Digital Clock -->
+                        <div class="flex flex-wrap items-baseline justify-between gap-4 my-2">
+                            <div class="font-display font-bold text-5xl sm:text-7xl xl:text-[82px] leading-none tracking-tight text-black select-none flex items-baseline">
+                                <span id="clock-hh">15</span>
+                                <span class="mx-1 animate-pulse">:</span>
+                                <span id="clock-mm">00</span>
+                                <span class="text-3xl sm:text-5xl font-mono font-bold ml-1.5 bg-white border-2 border-black px-2 py-0.5 rounded shadow-[3px_3px_0px_#000]">
+                                    <span id="clock-ss">00</span>
+                                </span>
+                                <span id="clock-ms-box" class="hidden text-lg sm:text-2xl font-mono font-bold ml-1.5 text-neutral-800">
+                                    .<span id="clock-ms">00</span>
+                                </span>
+                            </div>
+
+                            <!-- AM/PM Indicator -->
+                            <div id="clock-ampm-badge" class="hidden bg-black text-[#FDE047] font-mono font-bold text-sm sm:text-base px-3 py-1 rounded border-2 border-black">
+                                PM
+                            </div>
+                        </div>
+
+                        <!-- Bottom Metadata Line Inside Yellow Card -->
+                        <div class="mt-4 pt-3 border-t-2 border-black/20 flex flex-wrap items-center justify-between gap-2 font-mono text-xs font-bold">
+                            <span id="yellow-date-iso">ISO: 2026-11-28T15:00:00+07:00</span>
+                            <span id="yellow-week-day">WEEK 48 • DAY 332 OF 365</span>
+                        </div>
+                    </div>
+
+                    <!-- ACTION BUTTONS & QUICK CONNECT BAR (Matching Bottom of Hero in Reference) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-stretch">
+                        <!-- Lime Green Primary Action Buttons -->
+                        <div class="sm:col-span-6 flex flex-col gap-2.5 justify-between">
+                            <button onclick="copyTimestamp('readable')" class="bg-neo-lime neo-btn w-full py-3 px-4 rounded-lg font-mono font-bold text-xs sm:text-sm uppercase flex items-center justify-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                <span>COPY TIMESTAMP</span>
+                            </button>
+
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <button id="btn-format-toggle" class="bg-neo-card neo-btn py-2.5 px-3 rounded-lg font-mono font-bold text-xs uppercase flex items-center justify-center gap-1.5">
+                                    <span>FORMAT:</span>
+                                    <span id="label-format" class="bg-neo-yellow text-black px-1.5 py-0.2 border border-black rounded text-[11px]">24H</span>
+                                </button>
+                                <button id="btn-ms-toggle" class="bg-neo-card neo-btn py-2.5 px-3 rounded-lg font-mono font-bold text-xs uppercase flex items-center justify-center gap-1.5">
+                                    <span>MS:</span>
+                                    <span id="label-ms" class="bg-neo-mint text-black px-1.5 py-0.2 border border-black rounded text-[11px]">OFF</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right Box: Developer Epoch & ISO Copy Box (Matching "LET'S CONNECT" Box in Reference) -->
+                        <div class="sm:col-span-6 bg-neo-card neo-border neo-shadow rounded-xl p-3.5 flex flex-col justify-between gap-2">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono font-bold text-[11px] uppercase">QUICK TIMESTAMP</span>
+                                <span class="bg-neo-mint border border-black px-2 py-0.2 rounded-full font-mono text-[10px] font-bold text-black">LIVE SYNC</span>
+                            </div>
+
+                            <!-- Unix Row -->
+                            <div class="flex items-center justify-between gap-2 border-2 border-[var(--border-color)] rounded px-2.5 py-1.5 bg-[var(--bg-main)]">
+                                <span id="unix-val" class="font-mono text-xs font-bold truncate">UNIX: 1795852800</span>
+                                <button onclick="copyTimestamp('unix')" class="bg-neo-yellow neo-btn-sm px-2 py-0.5 rounded font-mono text-[10px] font-bold shrink-0">COPY</button>
+                            </div>
+
+                            <!-- ISO Row -->
+                            <div class="flex items-center justify-between gap-2 border-2 border-[var(--border-color)] rounded px-2.5 py-1.5 bg-[var(--bg-main)]">
+                                <span id="iso-val" class="font-mono text-xs font-bold truncate">2026-11-28</span>
+                                <button onclick="copyTimestamp('date')" class="bg-neo-purple neo-btn-sm px-2 py-0.5 rounded font-mono text-[10px] font-bold shrink-0">COPY</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </section>
+            </div>
+
+            <!-- INFINITE LIME GREEN MARQUEE TICKER BAR (Exact Signature Divider from Portfolio) -->
+            <div class="bg-neo-lime border-b-[2.5px] border-[var(--border-color)] py-2.5 marquee-wrapper select-none">
+                <div class="marquee-track font-mono font-bold text-xs sm:text-sm uppercase tracking-wider text-black">
+                    <span class="mx-4">DIGITAL CLOCK</span>
+                    <span>✦</span>
+                    <span class="mx-4">SYNCED INTERACTIVE CALENDAR</span>
+                    <span>✦</span>
+                    <span class="mx-4">DKV CREATIVE DASHBOARD</span>
+                    <span>✦</span>
+                    <span class="mx-4">POMODORO FOCUS TIMER</span>
+                    <span>✦</span>
+                    <span class="mx-4">DEADLINE &amp; PROJECT TRACKER</span>
+                    <span>✦</span>
+                    <!-- Duplicated seamlessly for continuous scroll -->
+                    <span class="mx-4">DIGITAL CLOCK</span>
+                    <span>✦</span>
+                    <span class="mx-4">SYNCED INTERACTIVE CALENDAR</span>
+                    <span>✦</span>
+                    <span class="mx-4">DKV CREATIVE DASHBOARD</span>
+                    <span>✦</span>
+                    <span class="mx-4">POMODORO FOCUS TIMER</span>
+                    <span>✦</span>
+                    <span class="mx-4">DEADLINE &amp; PROJECT TRACKER</span>
+                    <span>✦</span>
+                </div>
+            </div>
+
+            <!-- SECTION 2: SYNCED INTERACTIVE CALENDAR + SELECTED DATE AGENDA -->
+            <div class="p-5 sm:p-8 lg:p-10 space-y-12 border-b-[2.5px] border-[var(--border-color)]">
+                
+                <!-- Section Title Header -->
+                <div class="flex flex-wrap items-end justify-between gap-4">
+                    <div>
+                        <div class="inline-block bg-neo-yellow neo-border neo-shadow-sm px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase mb-2">
+                            STEP 01 // SELECT DATE TO SYNC SCHEDULE
+                        </div>
+                        <h2 class="font-display font-bold text-2xl sm:text-4xl uppercase tracking-tight">
+                            INTERACTIVE CALENDAR &amp; DATE AGENDA
+                        </h2>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button id="btn-reset-today" class="bg-neo-purple neo-btn px-4 py-2 rounded-lg font-mono text-xs font-bold uppercase flex items-center gap-2">
+                            <span>↺ JUMP TO TODAY</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- BENTO GRID: Left Calendar (7 Cols) + Right Selected Date Agenda & Quick Adder (5 Cols) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+                    
+                    <!-- INTERACTIVE MONTHLY CALENDAR CARD (7 Cols) -->
+                    <section id="calendar-section" class="lg:col-span-7 bg-neo-card neo-border neo-shadow-lg rounded-xl overflow-hidden flex flex-col justify-between" data-reveal>
+                        <div>
+                            <!-- Mint Green Header -->
+                            <div class="bg-neo-mint border-b-[2.5px] border-black p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 text-black">
+                                <div>
+                                    <div class="inline-block bg-white border-2 border-black px-2 py-0.5 font-mono text-[10px] font-bold uppercase mb-1">
+                                        CLICK ANY DATE TO VIEW / ADD TASKS
+                                    </div>
+                                    <h3 id="cal-header-title" class="font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight">
+                                        NOVEMBER 2026
+                                    </h3>
+                                </div>
+
+                                <!-- Prev / Next Month Buttons -->
+                                <div class="flex items-center gap-2">
+                                    <button id="cal-prev-btn" class="bg-white neo-btn-sm w-10 h-10 rounded-lg font-mono font-bold text-lg flex items-center justify-center" aria-label="Bulan Sebelumnya">
+                                        ←
+                                    </button>
+                                    <button id="cal-next-btn" class="bg-white neo-btn-sm w-10 h-10 rounded-lg font-mono font-bold text-lg flex items-center justify-center" aria-label="Bulan Berikutnya">
+                                        →
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Calendar Body -->
+                            <div class="p-4 sm:p-6">
+                                <!-- Days of Week Header -->
+                                <div class="grid grid-cols-7 gap-1.5 sm:gap-2 mb-3 text-center font-mono text-xs font-bold">
+                                    <div class="py-1.5 border-2 border-[var(--border-color)] rounded bg-[var(--bg-main)]">SEN</div>
+                                    <div class="py-1.5 border-2 border-[var(--border-color)] rounded bg-[var(--bg-main)]">SEL</div>
+                                    <div class="py-1.5 border-2 border-[var(--border-color)] rounded bg-[var(--bg-main)]">RAB</div>
+                                    <div class="py-1.5 border-2 border-[var(--border-color)] rounded bg-[var(--bg-main)]">KAM</div>
+                                    <div class="py-1.5 border-2 border-[var(--border-color)] rounded bg-[var(--bg-main)]">JUM</div>
+                                    <div class="py-1.5 border-2 border-black rounded bg-neo-pink text-black">SAB</div>
+                                    <div class="py-1.5 border-2 border-black rounded bg-neo-pink text-black">MIN</div>
+                                </div>
+
+                                <!-- Dynamic Dates Grid -->
+                                <div id="calendar-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2 font-mono text-sm font-bold">
+                                    <!-- Injected via JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Legend + Selected Date Inspector Box -->
+                        <div class="px-4 sm:px-6 pb-5">
+                            <!-- Category Dot Legend -->
+                            <div class="flex flex-wrap items-center gap-3 pb-3 mb-3 border-b-2 border-dashed border-[var(--border-color)] font-mono text-[10px] font-bold uppercase">
+                                <span class="opacity-70">LEGEND:</span>
+                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-neo-pink border border-black inline-block"></span> DKV / DESIGN</span>
+                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-neo-purple border border-black inline-block"></span> SCHOOL / ASSIGNMENT</span>
+                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-neo-blue border border-black inline-block"></span> EVENT / PERSONAL</span>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                    <div class="font-mono text-[10px] uppercase font-bold text-[var(--text-muted)]">SELECTED CALENDAR DATE:</div>
+                                    <div id="inspector-date-label" class="font-display font-bold text-base sm:text-lg">
+                                        Sabtu, 28 November 2026
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap gap-2 font-mono text-xs font-bold">
+                                    <span id="inspector-doy" class="bg-neo-yellow text-black border-2 border-black px-2.5 py-1 rounded shadow-[2px_2px_0px_#000]">
+                                        DAY #332
+                                    </span>
+                                    <span id="inspector-week" class="bg-neo-purple text-black border-2 border-black px-2.5 py-1 rounded shadow-[2px_2px_0px_#000]">
+                                        WEEK #48
+                                    </span>
+                                    <span id="inspector-diff" class="bg-neo-lime text-black border-2 border-black px-2.5 py-1 rounded shadow-[2px_2px_0px_#000]">
+                                        TODAY
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- RIGHT COLUMN: SELECTED DATE AGENDA & SCHEDULE ADDER (5 Cols) -->
+                    <section class="lg:col-span-5 bg-neo-card neo-border neo-shadow-lg rounded-xl overflow-hidden flex flex-col justify-between" data-reveal>
+                        <div>
+                            <!-- Coral Pink Header -->
+                            <div class="bg-neo-pink border-b-[2.5px] border-black p-4 sm:p-5 flex items-center justify-between gap-2 text-black">
+                                <div>
+                                    <div class="inline-block bg-white border-2 border-black px-2 py-0.5 font-mono text-[10px] font-bold uppercase mb-1">
+                                        SYNCED DATE AGENDA
+                                    </div>
+                                    <h3 id="agenda-header-date" class="font-display font-bold text-xl sm:text-2xl uppercase tracking-tight">
+                                        28 NOV 2026
+                                    </h3>
+                                </div>
+                                <span id="agenda-count-pill" class="bg-neo-yellow border-2 border-black px-3 py-1 rounded-full font-mono text-xs font-bold shadow-[2px_2px_0px_#000]">
+                                    0 ITEMS
+                                </span>
+                            </div>
+
+                            <!-- Quick Add Task Form Directly Bound to Selected Calendar Date -->
+                            <form id="quick-task-form" class="p-4 bg-[var(--bg-main)] border-b-[2.5px] border-[var(--border-color)] space-y-2.5">
+                                <div class="flex gap-2">
+                                    <label for="task-title-input" class="sr-only">Judul tugas atau deadline</label>
+                                    <input id="task-title-input" type="text" required placeholder="Tambah jadwal / deadline di tanggal ini..." class="w-full px-3 py-2 rounded-lg bg-neo-card border-2 border-[var(--border-color)] font-mono text-xs font-bold focus:outline-none focus:ring-2 focus:ring-[#B4F43E]" />
+                                    <button type="submit" class="bg-neo-lime neo-btn-sm px-3.5 py-2 rounded-lg font-mono font-bold text-xs uppercase shrink-0">
+                                        + ADD
+                                    </button>
+                                </div>
+
+                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                                    <label for="task-cat-input" class="sr-only">Kategori tugas</label>
+                                    <select id="task-cat-input" class="px-2.5 py-1.5 rounded-md bg-neo-card border-2 border-[var(--border-color)] font-mono text-[11px] font-bold focus:outline-none">
+                                        <option value="DKV">🎨 DKV / DESIGN</option>
+                                        <option value="SCHOOL">📚 SCHOOL / TUGAS</option>
+                                        <option value="EVENT">⚡ EVENT / MEETING</option>
+                                    </select>
+                                    <label for="task-time-input" class="sr-only">Jam tugas</label>
+                                    <input id="task-time-input" type="time" value="16:00" class="px-2.5 py-1.5 rounded-md bg-neo-card border-2 border-[var(--border-color)] font-mono text-[11px] font-bold focus:outline-none" />
+                                    <label for="task-tool-input" class="sr-only">Software / tools</label>
+                                    <select id="task-tool-input" class="col-span-2 sm:col-span-1 px-2.5 py-1.5 rounded-md bg-neo-card border-2 border-[var(--border-color)] font-mono text-[11px] font-bold focus:outline-none">
+                                        <option value="FIGMA">FIGMA</option>
+                                        <option value="ILLUSTRATOR">ILLUSTRATOR</option>
+                                        <option value="AFTER EFFECTS">AFTER EFFECTS</option>
+                                        <option value="BLENDER 3D">BLENDER 3D</option>
+                                        <option value="GENERAL">GENERAL</option>
+                                    </select>
+                                </div>
+                            </form>
+
+                            <!-- Agenda List for Selected Date -->
+                            <div id="selected-date-agenda-list" class="p-4 space-y-2.5 max-h-[310px] overflow-y-auto">
+                                <!-- Injected via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Bottom Quick Jump Hint -->
+                        <div class="p-3.5 bg-neo-yellow border-t-[2.5px] border-black flex items-center justify-between font-mono text-[11px] font-bold text-black">
+                            <span>💡 Klik tanggal lain di kalender untuk pindah jadwal</span>
+                            <button onclick="scrollToSection('creative-dashboard')" class="underline uppercase hover:opacity-75">ALL TASKS ↓</button>
+                        </div>
+                    </section>
+
+                </div>
+            </div>
+
+            <!-- SECTION 3: CREATIVE & PRODUCTIVITY DASHBOARD (PORTFOLIO PROJECT GRID STYLE) -->
+            <div id="creative-dashboard" class="p-5 sm:p-8 lg:p-10 space-y-8">
+                
+                <!-- Dashboard Header -->
+                <div class="flex flex-wrap items-end justify-between gap-4">
+                    <div>
+                        <div class="inline-block bg-neo-lime neo-border neo-shadow-sm px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase mb-2">
+                            STEP 02 // WORKSPACE &amp; PRODUCTIVITY HUB
+                        </div>
+                        <h2 class="font-display font-bold text-2xl sm:text-4xl uppercase tracking-tight">
+                            CREATIVE &amp; PROJECT DASHBOARD
+                        </h2>
+                        <p class="font-mono text-xs text-[var(--text-muted)] mt-1">
+                            Semua tugas di bawah ini otomatis muncul sebagai titik indikator pada kalender bulanan di atas.
+                        </p>
+                    </div>
+
+                    <!-- KPI Summary Badges (Matching Portfolio Counter Pills) -->
+                    <div class="flex flex-wrap gap-2.5 font-mono text-xs font-bold" role="status" aria-live="polite" aria-atomic="true">
+                        <div class="bg-neo-yellow text-black border-2 border-black px-3 py-1.5 rounded-lg shadow-[3px_3px_0px_#000]">
+                            TOTAL: <span id="stat-total-tasks">0</span>
+                        </div>
+                        <div class="bg-neo-mint text-black border-2 border-black px-3 py-1.5 rounded-lg shadow-[3px_3px_0px_#000]">
+                            DONE: <span id="stat-done-tasks">0</span>
+                        </div>
+                        <div class="bg-neo-pink text-black border-2 border-black px-3 py-1.5 rounded-lg shadow-[3px_3px_0px_#000]">
+                            PENDING: <span id="stat-pending-tasks">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MAIN DASHBOARD BENTO GRID -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+                    
+                    <!-- LEFT 8 COLS: MASTER TASK & PROJECT BOARD + YEAR/DAY PROGRESS -->
+                    <div class="lg:col-span-8 space-y-7">
+                        
+                        <!-- Master Task & Project Board (Styled Like School Projects Filterable Grid) -->
+                        <section class="bg-neo-card neo-border neo-shadow-lg rounded-xl p-5 sm:p-6" data-reveal>
+                            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b-2 border-[var(--border-color)]">
+                                <!-- Category Filter Tabs (Exact Style of Portfolio Filter Pills) -->
+                                <div class="flex flex-wrap gap-2 font-mono text-xs font-bold" role="group" aria-label="Filter kategori tugas">
+                                    <button onclick="setTaskFilter('ALL')" id="filter-ALL" aria-pressed="true" class="filter-pill bg-black text-white border-2 border-black px-3 py-1.5 rounded-md shadow-[2px_2px_0px_#000]">
+                                        ALL TASKS
+                                    </button>
+                                    <button onclick="setTaskFilter('DKV')" id="filter-DKV" aria-pressed="false" class="filter-pill bg-neo-card border-2 border-[var(--border-color)] px-3 py-1.5 rounded-md hover:bg-neo-pink hover:text-black">
+                                        🎨 DKV DESIGN
+                                    </button>
+                                    <button onclick="setTaskFilter('SCHOOL')" id="filter-SCHOOL" aria-pressed="false" class="filter-pill bg-neo-card border-2 border-[var(--border-color)] px-3 py-1.5 rounded-md hover:bg-neo-purple hover:text-black">
+                                        📚 SCHOOL
+                                    </button>
+                                    <button onclick="setTaskFilter('EVENT')" id="filter-EVENT" aria-pressed="false" class="filter-pill bg-neo-card border-2 border-[var(--border-color)] px-3 py-1.5 rounded-md hover:bg-neo-blue hover:text-black">
+                                        ⚡ EVENTS
+                                    </button>
+                                </div>
+
+                                <button onclick="clearCompletedTasks()" class="bg-neo-card neo-btn-sm px-3 py-1.5 rounded-md font-mono text-[11px] font-bold uppercase text-red-600 dark:text-red-400">
+                                    🗑 CLEAR DONE
+                                </button>
+                            </div>
+
+                            <!-- Filtered Task Cards Grid (2 Columns on Desktop) -->
+                            <div id="master-task-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <!-- Injected via JS -->
+                            </div>
+                        </section>
+
+                        <!-- TIME COMPLETION PROGRESS BARS (Year & Today) -->
+                        <section class="bg-neo-card neo-border neo-shadow-lg rounded-xl p-5 sm:p-6" data-reveal>
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="font-display font-bold text-xl uppercase">ANNUAL &amp; DAILY TIME PROGRESS</h3>
+                                <span id="prog-year-badge" class="bg-neo-lime text-black border-2 border-black px-2.5 py-0.5 font-mono text-xs font-bold">2026</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <!-- Year Progress -->
+                                <div class="p-4 rounded-lg border-2 border-[var(--border-color)] bg-[var(--bg-main)]">
+                                    <div class="flex justify-between font-mono text-xs font-bold mb-2">
+                                        <span>YEAR COMPLETION</span>
+                                        <span id="year-prog-pct">90.96%</span>
+                                    </div>
+                                    <div class="w-full h-6 bg-neo-card border-2 border-[var(--border-color)] rounded-md p-0.5 overflow-hidden">
+                                        <div id="year-prog-fill" class="h-full bg-neo-yellow border-r-2 border-black transition-all duration-300" style="width: 90.96%;"></div>
+                                    </div>
+                                    <div id="year-prog-sub" class="font-mono text-[11px] text-[var(--text-muted)] mt-2">
+                                        332 days passed • 33 days left
+                                    </div>
+                                </div>
+
+                                <!-- Day Progress -->
+                                <div class="p-4 rounded-lg border-2 border-[var(--border-color)] bg-[var(--bg-main)]">
+                                    <div class="flex justify-between font-mono text-xs font-bold mb-2">
+                                        <span>TODAY'S HOURS</span>
+                                        <span id="day-prog-pct">62.50%</span>
+                                    </div>
+                                    <div class="w-full h-6 bg-neo-card border-2 border-[var(--border-color)] rounded-md p-0.5 overflow-hidden">
+                                        <div id="day-prog-fill" class="h-full bg-neo-purple border-r-2 border-black transition-all duration-300" style="width: 62.50%;"></div>
+                                    </div>
+                                    <div class="font-mono text-[11px] text-[var(--text-muted)] mt-2">
+                                        24-hour creative cycle tracker
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- TOOLKIT & SKILL MASTERY (Skill tiles dengan hover lift) -->
+                        <section class="bg-neo-card neo-border neo-shadow-lg rounded-xl p-5 sm:p-6" data-reveal>
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="font-display font-bold text-xl uppercase">TOOLKIT &amp; SKILL MASTERY</h3>
+                                <span class="bg-neo-lime text-black border-2 border-black px-2.5 py-0.5 font-mono text-xs font-bold">6 TOOLS</span>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="skill-grid">
+                                <div class="skill-tile neo-border neo-shadow-sm rounded-lg p-3 bg-neo-pink text-black" data-reveal>
+                                    <div class="flex items-center justify-between font-mono text-[10px] font-bold"><span>ILLUSTRATOR</span><span>88%</span></div>
+                                    <div class="h-2 bg-white border border-black mt-2"><div class="h-full bg-black" style="width:88%"></div></div>
+                                </div>
+                                <div class="skill-tile neo-border neo-shadow-sm rounded-lg p-3 bg-neo-mint text-black" data-reveal>
+                                    <div class="flex items-center justify-between font-mono text-[10px] font-bold"><span>PHOTOSHOP</span><span>82%</span></div>
+                                    <div class="h-2 bg-white border border-black mt-2"><div class="h-full bg-black" style="width:82%"></div></div>
+                                </div>
+                                <div class="skill-tile neo-border neo-shadow-sm rounded-lg p-3 bg-neo-purple text-black" data-reveal>
+                                    <div class="flex items-center justify-between font-mono text-[10px] font-bold"><span>AFTER EFFECTS</span><span>74%</span></div>
+                                    <div class="h-2 bg-white border border-black mt-2"><div class="h-full bg-black" style="width:74%"></div></div>
+                                </div>
+                                <div class="skill-tile neo-border neo-shadow-sm rounded-lg p-3 bg-neo-blue text-black" data-reveal>
+                                    <div class="flex items-center justify-between font-mono text-[10px] font-bold"><span>FIGMA</span><span>78%</span></div>
+                                    <div class="h-2 bg-white border border-black mt-2"><div class="h-full bg-black" style="width:78%"></div></div>
+                                </div>
+                                <div class="skill-tile neo-border neo-shadow-sm rounded-lg p-3 bg-neo-yellow text-black" data-reveal>
+                                    <div class="flex items-center justify-between font-mono text-[10px] font-bold"><span>BLENDER 3D</span><span>55%</span></div>
+                                    <div class="h-2 bg-white border border-black mt-2"><div class="h-full bg-black" style="width:55%"></div></div>
+                                </div>
+                                <div class="skill-tile neo-border neo-shadow-sm rounded-lg p-3 bg-neo-lime text-black" data-reveal>
+                                    <div class="flex items-center justify-between font-mono text-[10px] font-bold"><span>CORELDRAW</span><span>85%</span></div>
+                                    <div class="h-2 bg-white border border-black mt-2"><div class="h-full bg-black" style="width:85%"></div></div>
+                                </div>
+                            </div>
+                        </section>
+
+                    </div>
+
+                    <!-- RIGHT 4 COLS: POMODORO FOCUS STUDIO + YELLOW STICKY NOTEPAD + WORLD CLOCKS -->
+                    <div class="lg:col-span-4 space-y-7">
+                        
+                        <!-- POMODORO FOCUS TIMER (With Web Audio Chime & Session Counter) -->
+                        <section id="chronometer" class="bg-neo-purple neo-border neo-shadow-lg rounded-xl p-5 text-black" data-reveal>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="font-mono font-bold text-xs uppercase bg-white border-2 border-black px-2.5 py-0.5 shadow-[2px_2px_0px_#000]">
+                                    🍅 POMODORO STUDIO
+                                </span>
+                                <span class="font-mono text-xs font-bold bg-neo-lime border-2 border-black px-2 py-0.5" role="status" aria-live="polite">
+                                    SESSIONS: <span id="pomo-sessions">0</span>
+                                </span>
+                            </div>
+
+                            <!-- Mode Selector -->
+                            <div class="grid grid-cols-3 gap-1.5 my-3 font-mono text-[10px] font-bold">
+                                <button onclick="setPomodoroMode(25, 'FOCUS')" id="pomo-mode-25" class="pomo-mode-btn bg-black text-white border-2 border-black py-1.5 rounded">
+                                    25M FOCUS
+                                </button>
+                                <button onclick="setPomodoroMode(5, 'SHORT BREAK')" id="pomo-mode-5" class="pomo-mode-btn bg-white text-black border-2 border-black py-1.5 rounded">
+                                    5M BREAK
+                                </button>
+                                <button onclick="setPomodoroMode(15, 'LONG BREAK')" id="pomo-mode-15" class="pomo-mode-btn bg-white text-black border-2 border-black py-1.5 rounded">
+                                    15M REST
+                                </button>
+                            </div>
+
+                            <!-- Big Timer Display -->
+                            <div id="pomo-display" class="bg-white border-[2.5px] border-black shadow-[4px_4px_0px_#000] rounded-lg py-4 px-3 text-center font-mono font-bold text-4xl sm:text-5xl tracking-tight my-3">
+                                25:00
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2.5 mt-3">
+                                <button id="pomo-start-btn" class="bg-neo-lime neo-btn-sm py-2.5 rounded-lg font-mono font-bold text-xs uppercase">
+                                    ▶ START FOCUS
+                                </button>
+                                <button id="pomo-reset-btn" class="bg-white neo-btn-sm py-2.5 rounded-lg font-mono font-bold text-xs uppercase">
+                                    ↺ RESET
+                                </button>
+                            </div>
+                        </section>
+
+                        <!-- YELLOW STICKY SCRATCHPAD (With Yellow Masking Tape & Auto-Save) -->
+                        <section class="bg-neo-yellow neo-border neo-shadow-lg rounded-xl p-5 text-black relative" data-reveal>
+                            <!-- Masking Tape Top Center -->
+                            <div class="neo-tape w-24 h-5 -top-2.5 left-1/2 -translate-x-1/2 -rotate-1"></div>
+
+                            <div class="flex items-center justify-between mb-2.5 pt-1">
+                                <h3 class="font-display font-bold text-lg uppercase">CREATIVE SCRATCHPAD</h3>
+                                <span id="note-saved-badge" class="bg-white border border-black px-2 py-0.5 font-mono text-[10px] font-bold">AUTO-SAVED</span>
+                            </div>
+                            <textarea id="quick-scratchpad" rows="5" placeholder="Tulis ide desain, revisi klien, atau catatan singkat di sini..." class="w-full p-3 rounded-lg bg-[#FFFDF5] border-2 border-black font-mono text-xs font-bold text-black focus:outline-none resize-none shadow-[3px_3px_0px_#000]"></textarea>
+                        </section>
+
+                        <!-- WORLD TIME ZONES (Colored Skill Pills Style) -->
+                        <section id="world-time" class="bg-neo-mint neo-border neo-shadow-lg rounded-xl p-5 text-black" data-reveal>
+                            <div class="flex items-center justify-between mb-3.5">
+                                <h3 class="font-display font-bold text-lg uppercase tracking-tight">WORLD TIME ZONES</h3>
+                                <span class="bg-white border-2 border-black px-2 py-0.5 font-mono text-[10px] font-bold">LIVE</span>
+                            </div>
+
+                            <div class="space-y-2">
+                                <div class="bg-neo-pink border-2 border-black shadow-[2.5px_2.5px_0px_#000] rounded-full px-3.5 py-1.5 flex items-center justify-between">
+                                    <div>
+                                        <span class="font-display font-bold text-xs block">SURABAYA (WIB)</span>
+                                        <span class="font-mono text-[9px] block">UTC+7</span>
+                                    </div>
+                                    <span id="wt-sby" class="font-mono font-bold text-sm">15:00:00</span>
+                                </div>
+
+                                <div class="bg-neo-yellow border-2 border-black shadow-[2.5px_2.5px_0px_#000] rounded-full px-3.5 py-1.5 flex items-center justify-between">
+                                    <div>
+                                        <span class="font-display font-bold text-xs block">TOKYO (JST)</span>
+                                        <span class="font-mono text-[9px] block">UTC+9</span>
+                                    </div>
+                                    <span id="wt-tyo" class="font-mono font-bold text-sm">17:00:00</span>
+                                </div>
+
+                                <div class="bg-neo-blue border-2 border-black shadow-[2.5px_2.5px_0px_#000] rounded-full px-3.5 py-1.5 flex items-center justify-between">
+                                    <div>
+                                        <span class="font-display font-bold text-xs block">LONDON (GMT)</span>
+                                        <span class="font-mono text-[9px] block">UTC+0</span>
+                                    </div>
+                                    <span id="wt-lon" class="font-mono font-bold text-sm">08:00:00</span>
+                                </div>
+
+                                <div class="bg-white border-2 border-black shadow-[2.5px_2.5px_0px_#000] rounded-full px-3.5 py-1.5 flex items-center justify-between">
+                                    <div>
+                                        <span class="font-display font-bold text-xs block">NEW YORK (EST)</span>
+                                        <span class="font-mono text-[9px] block">UTC-5</span>
+                                    </div>
+                                    <span id="wt-nyc" class="font-mono font-bold text-sm">03:00:00</span>
+                                </div>
+                            </div>
+                        </section>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- FOOTER BLOCK (Coral Pink #F88B9D Block - Portfolio Ref Removed) -->
+            <footer class="bg-neo-pink border-t-[2.5px] border-[var(--border-color)] p-6 sm:p-10 text-black">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div>
+                        <h2 class="font-display font-bold text-2xl sm:text-4xl uppercase tracking-tight leading-none">
+                            EVERY SECOND COUNTS IN CREATIVE WORK!
+                        </h2>
+                        <p class="font-mono text-xs sm:text-sm font-bold mt-2.5">
+                            RIKO PRIYO // TIME OS • Surabaya, East Java, Indonesia (-7.2575° S, 112.7521° E)
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button onclick="scrollToSection('top')" class="bg-white neo-btn px-4 py-2.5 rounded-lg font-mono font-bold text-xs uppercase flex items-center gap-2">
+                            <span>↑ BACK TO TOP</span>
+                        </button>
+                        <button onclick="scrollToSection('calendar-section')" class="bg-neo-lime neo-btn px-4 py-2.5 rounded-lg font-mono font-bold text-xs uppercase flex items-center gap-2">
+                            <span>📅 CALENDAR</span>
+                        </button>
+                        <button onclick="copyTimestamp('full')" class="bg-neo-purple neo-btn px-4 py-2.5 rounded-lg font-mono font-bold text-xs uppercase flex items-center gap-2">
+                            <span>SHARE TIME ✦</span>
+                        </button>
+                    </div>
+                </div>
+            </footer>
+
+        </div>
+    </main>
+
+    <!-- ==================== PROJECT DETAIL MODAL ==================== -->
+    <div id="project-modal" class="modal fixed inset-0 z-[90] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+        <div id="modal-backdrop" class="absolute inset-0 bg-black/60"></div>
+
+        <div class="modal-panel relative w-full max-w-xl bg-neo-card neo-border neo-shadow-lg rounded-xl overflow-hidden">
+            <div class="relative">
+                <img id="modal-img" src="assets/project-dkv.svg" alt="" width="800" height="450" decoding="async"
+                     class="w-full h-40 sm:h-52 object-cover border-b-[2.5px] border-[var(--border-color)]">
+                <button id="modal-close" class="absolute top-3 right-3 bg-neo-pink neo-btn-sm w-9 h-9 rounded-md font-mono font-bold text-lg text-black flex items-center justify-center"
+                        aria-label="Tutup detail project" data-cursor="DETAILS">×</button>
+                <span id="modal-index" class="absolute bottom-3 left-3 bg-neo-lime border-2 border-black px-2 py-0.5 font-mono text-[10px] font-bold text-black">1 / 1</span>
+            </div>
+
+            <div class="p-5 sm:p-6">
+                <div id="modal-meta" class="flex flex-wrap gap-1.5 font-mono text-[10px] font-bold mb-2.5"></div>
+                <h2 id="modal-title" class="font-display font-bold text-xl sm:text-2xl leading-snug">Judul project</h2>
+                <p id="modal-desc" class="font-mono text-xs mt-2 text-[var(--text-muted)]"></p>
+
+                <div class="flex items-center justify-between gap-2 mt-5 pt-4 border-t-2 border-dashed border-[var(--border-color)]">
+                    <button id="modal-prev" class="bg-neo-card neo-btn-sm px-3 py-2 rounded-md font-mono text-[11px] font-bold" aria-label="Project sebelumnya">← PREV</button>
+                    <span class="font-mono text-[10px] opacity-60 hidden sm:inline">← / → untuk navigasi • ESC tutup</span>
+                    <button id="modal-next" class="bg-neo-card neo-btn-sm px-3 py-2 rounded-md font-mono text-[11px] font-bold" aria-label="Project berikutnya">NEXT →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT ENGINE -->
+    <script>
+        // Aktifkan mode reveal sebelum paint agar tidak ada flash
+        document.documentElement.classList.add('reveal-ready');
+
+        // Clock & Calendar State
+        let is24Hour = true;
+        let showMilliseconds = false;
+        let viewDate = new Date();
+        let selectedDate = new Date();
+        let activeFilter = 'ALL';
+
+        // LocalStorage Keys
+        const STORAGE_TASKS_KEY = 'riko_time_os_tasks_v1';
+        const STORAGE_NOTES_KEY = 'riko_time_os_notes_v1';
+        const STORAGE_POMO_KEY = 'riko_time_os_pomo_sessions_v1';
+
+        // Format Date to YYYY-MM-DD (Local Timezone Safe)
+        function toDateKey(date) {
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, '0');
+            const d = String(date.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        // Parse YYYY-MM-DD back to local Date
+        function parseDateKey(key) {
+            const [y, m, d] = key.split('-').map(Number);
+            return new Date(y, m - 1, d);
+        }
+
+        // Seed Initial Sample Tasks around Today if Empty
+        function loadTasks() {
+            const raw = localStorage.getItem(STORAGE_TASKS_KEY);
+            if (raw) {
+                try {
+                    return JSON.parse(raw);
+                } catch (e) {}
+            }
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(today.getDate() + 1);
+            const inThreeDays = new Date(today);
+            inThreeDays.setDate(today.getDate() + 3);
+
+            const defaults = [
+                {
+                    id: 't-1',
+                    title: 'Finalisasi Poster Typografi & Layout DKV',
+                    dateKey: toDateKey(today),
+                    time: '16:30',
+                    category: 'DKV',
+                    tool: 'ILLUSTRATOR',
+                    done: false
+                },
+                {
+                    id: 't-2',
+                    title: 'Export Motion Bumper Intro 1080p',
+                    dateKey: toDateKey(today),
+                    time: '19:00',
+                    category: 'DKV',
+                    tool: 'AFTER EFFECTS',
+                    done: true
+                },
+                {
+                    id: 't-3',
+                    title: 'Presentasi Prototype UI/UX & Wireframe',
+                    dateKey: toDateKey(tomorrow),
+                    time: '09:30',
+                    category: 'SCHOOL',
+                    tool: 'FIGMA',
+                    done: false
+                },
+                {
+                    id: 't-4',
+                    title: 'Upload Dokumentasi & Konten Event Kampus',
+                    dateKey: toDateKey(inThreeDays),
+                    time: '14:00',
+                    category: 'EVENT',
+                    tool: 'GENERAL',
+                    done: false
+                }
+            ];
+            localStorage.setItem(STORAGE_TASKS_KEY, JSON.stringify(defaults));
+            return defaults;
+        }
+
+        let tasks = loadTasks();
+
+        function saveTasks() {
+            localStorage.setItem(STORAGE_TASKS_KEY, JSON.stringify(tasks));
+        }
+
+        // Pomodoro State
+        let pomoMinutes = 25;
+        let pomoSecondsLeft = 25 * 60;
+        let pomoRunning = false;
+        let pomoInterval = null;
+        let pomoSessions = parseInt(localStorage.getItem(STORAGE_POMO_KEY) || '0', 10);
+
+        // Indonesian & English Labels
+        const ID_DAYS = ['MINGGU', 'SENIN', 'SELASA', 'RABU', 'KAMIS', 'JUMAT', 'SABTU'];
+        const ID_DAYS_TITLE = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+        const EN_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        const ID_MONTHS = [
+            'JANUARI', 'FEBRUARI', 'MARET', 'APRIL', 'MEI', 'JUNI',
+            'JULI', 'AGUSTUS', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DESEMBER'
+        ];
+        const ID_MONTHS_TITLE = [
+            'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+            'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+        ];
+        const SHORT_MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MEI', 'JUN', 'JUL', 'AGU', 'SEP', 'OKT', 'NOV', 'DES'];
+
+        // Smooth Scroll Helper
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Focus Quick Task Input
+        function focusQuickAdd() {
+            scrollToSection('calendar-section');
+            setTimeout(() => {
+                const input = document.getElementById('task-title-input');
+                if (input) input.focus();
+            }, 400);
+        }
+
+        // Toast Helper
+        let toastTimer;
+        function triggerToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 2400);
+        }
+
+        // Play Gentle Synth Chime via Web Audio API when Pomodoro Finishes
+        function playFocusChime() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const notes = [523.25, 659.25, 783.99, 1046.5];
+                notes.forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.value = freq;
+                    gain.gain.setValueAtTime(0.15, ctx.currentTime + idx * 0.14);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.14 + 0.45);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + idx * 0.14);
+                    osc.stop(ctx.currentTime + idx * 0.14 + 0.46);
+                });
+            } catch (e) {}
+        }
+
+        // Copy Timestamp Helper
+        function copyTimestamp(mode) {
+            const now = new Date();
+            let text = '';
+            let label = '';
+
+            if (mode === 'unix') {
+                text = Math.floor(now.getTime() / 1000).toString();
+                label = 'UNIX EPOCH COPIED';
+            } else if (mode === 'iso') {
+                text = now.toISOString();
+                label = 'ISO 8601 COPIED';
+            } else if (mode === 'date') {
+                text = toDateKey(now);
+                label = 'DATE STRING COPIED';
+            } else {
+                const dayStr = ID_DAYS_TITLE[now.getDay()];
+                const mStr = ID_MONTHS_TITLE[now.getMonth()];
+                const timeStr = now.toTimeString().split(' ')[0];
+                text = `${dayStr}, ${now.getDate()} ${mStr} ${now.getFullYear()} • ${timeStr} WIB`;
+                label = 'FULL TIMESTAMP COPIED';
+            }
+
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                triggerToast(`${label}: ${text}`);
+            } catch (e) {
+                triggerToast('COPY FAILED');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // Moon Phase Calculation
+        function getMoonPhase(date) {
+            let year = date.getFullYear();
+            let month = date.getMonth() + 1;
+            const day = date.getDate();
+
+            if (month < 3) {
+                year--;
+                month += 12;
+            }
+            ++month;
+            const c = 365.25 * year;
+            const e = 30.6 * month;
+            let jd = c + e + day - 694039.09;
+            jd /= 29.5305882;
+            let b = parseInt(jd);
+            jd -= b;
+            b = Math.round(jd * 8);
+            if (b >= 8) b = 0;
+
+            const phases = [
+                '🌑 New Moon',
+                '🌒 Waxing Crescent',
+                '🌓 First Quarter',
+                '🌔 Waxing Gibbous',
+                '🌕 Full Moon',
+                '🌖 Waning Gibbous',
+                '🌗 Last Quarter',
+                '🌘 Waning Crescent'
+            ];
+            return phases[b];
+        }
+
+        // Day of Year & ISO Week Number
+        function getDateStats(date) {
+            const start = new Date(date.getFullYear(), 0, 0);
+            const diff = (date - start) + ((start.getTimezoneOffset() - date.getTimezoneOffset()) * 60 * 1000);
+            const oneDay = 1000 * 60 * 60 * 24;
+            const dayOfYear = Math.floor(diff / oneDay);
+
+            const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+            const dayNum = d.getUTCDay() || 7;
+            d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+            const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+            const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+
+            const isLeap = (year) => (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+            const totalDays = isLeap(date.getFullYear()) ? 366 : 365;
+
+            return { dayOfYear, weekNo, totalDays };
+        }
+
+        // Format Time for Any Timezone (jam dunia selalu 24H agar konsisten)
+        function formatTimeInZone(date, timeZone) {
+            return new Intl.DateTimeFormat('en-GB', {
+                timeZone,
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            }).format(date);
+        }
+
+        // Main Real-Time Clock Update
+        function updateLiveClock() {
+            const now = new Date();
+            const rawH = now.getHours();
+            const m = now.getMinutes();
+            const s = now.getSeconds();
+            const ms = Math.floor(now.getMilliseconds() / 10);
+
+            let dispH = rawH;
+            const ampmEl = document.getElementById('clock-ampm-badge');
+            if (!is24Hour) {
+                const ampm = rawH >= 12 ? 'PM' : 'AM';
+                dispH = rawH % 12 || 12;
+                ampmEl.textContent = ampm;
+                ampmEl.classList.remove('hidden');
+            } else {
+                ampmEl.classList.add('hidden');
+            }
+
+            document.getElementById('clock-hh').textContent = String(dispH).padStart(2, '0');
+            document.getElementById('clock-mm').textContent = String(m).padStart(2, '0');
+            document.getElementById('clock-ss').textContent = String(s).padStart(2, '0');
+            document.getElementById('clock-ms').textContent = String(ms).padStart(2, '0');
+
+            // Hero Left Card (Date Poster)
+            document.getElementById('hero-month-short').textContent = `${SHORT_MONTHS[now.getMonth()]} ${now.getFullYear()}`;
+            document.getElementById('hero-day-name').textContent = ID_DAYS[now.getDay()];
+            document.getElementById('hero-date-number').textContent = String(now.getDate()).padStart(2, '0');
+            document.getElementById('hero-full-month').textContent = `${ID_MONTHS[now.getMonth()]} ${now.getFullYear()}`;
+            document.getElementById('hero-day-en').textContent = `${EN_DAYS[now.getDay()]} • DKV Edition`;
+            document.getElementById('hero-moon-phase').textContent = getMoonPhase(now);
+
+            const statusPill = document.getElementById('live-status-pill');
+            if (rawH >= 5 && rawH < 12) statusPill.textContent = '🌅 MORNING DESIGN SPRINT';
+            else if (rawH >= 12 && rawH < 17) statusPill.textContent = '⚡ CREATIVE FLOW MODE';
+            else if (rawH >= 17 && rawH < 22) statusPill.textContent = '🎧 EVENING RENDER & CHILL';
+            else statusPill.textContent = '🦉 NIGHT OWL STUDIO';
+
+            const stats = getDateStats(now);
+            const tzOffset = -now.getTimezoneOffset();
+            const sign = tzOffset >= 0 ? '+' : '-';
+            const padH = String(Math.floor(Math.abs(tzOffset) / 60)).padStart(2, '0');
+            const padM = String(Math.abs(tzOffset) % 60).padStart(2, '0');
+            const localIso = `${toDateKey(now)}T${String(rawH).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}${sign}${padH}:${padM}`;
+
+            document.getElementById('yellow-date-iso').textContent = `ISO: ${localIso}`;
+            document.getElementById('yellow-week-day').textContent = `WEEK ${stats.weekNo} • DAY ${stats.dayOfYear} OF ${stats.totalDays}`;
+            document.getElementById('unix-val').textContent = `UNIX: ${Math.floor(now.getTime() / 1000)}`;
+            document.getElementById('iso-val').textContent = now.toISOString().split('.')[0] + 'Z';
+
+            // World Clocks
+            document.getElementById('wt-sby').textContent = formatTimeInZone(now, 'Asia/Jakarta');
+            document.getElementById('wt-tyo').textContent = formatTimeInZone(now, 'Asia/Tokyo');
+            document.getElementById('wt-lon').textContent = formatTimeInZone(now, 'Europe/London');
+            document.getElementById('wt-nyc').textContent = formatTimeInZone(now, 'America/New_York');
+
+            // Year & Day Progress Bars
+            const startYear = new Date(now.getFullYear(), 0, 1);
+            const endYear = new Date(now.getFullYear() + 1, 0, 1);
+            const yearPct = ((now - startYear) / (endYear - startYear)) * 100;
+            const remainingDays = stats.totalDays - stats.dayOfYear;
+
+            document.getElementById('prog-year-badge').textContent = now.getFullYear();
+            document.getElementById('year-prog-pct').textContent = `${yearPct.toFixed(2)}%`;
+            document.getElementById('year-prog-fill').style.width = `${yearPct}%`;
+            document.getElementById('year-prog-sub').textContent = `${stats.dayOfYear} days passed • ${remainingDays} days left`;
+
+            const startDay = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const dayPct = ((now - startDay) / 86400000) * 100;
+            document.getElementById('day-prog-pct').textContent = `${dayPct.toFixed(2)}%`;
+            document.getElementById('day-prog-fill').style.width = `${dayPct}%`;
+        }
+
+        // Update Date Inspector Details & Synced Agenda Header
+        function updateDateInspector(targetDate) {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const cleanTarget = new Date(targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate());
+
+            const stats = getDateStats(cleanTarget);
+            const diffDays = Math.round((cleanTarget - today) / (1000 * 60 * 60 * 24));
+
+            document.getElementById('inspector-date-label').textContent =
+                `${ID_DAYS_TITLE[cleanTarget.getDay()]}, ${cleanTarget.getDate()} ${ID_MONTHS_TITLE[cleanTarget.getMonth()]} ${cleanTarget.getFullYear()}`;
+            document.getElementById('agenda-header-date').textContent =
+                `${cleanTarget.getDate()} ${SHORT_MONTHS[cleanTarget.getMonth()]} ${cleanTarget.getFullYear()}`;
+
+            document.getElementById('inspector-doy').textContent = `DAY #${stats.dayOfYear}`;
+            document.getElementById('inspector-week').textContent = `WEEK #${stats.weekNo}`;
+
+            const diffBadge = document.getElementById('inspector-diff');
+            if (diffDays === 0) {
+                diffBadge.textContent = 'TODAY';
+                diffBadge.className = 'bg-neo-lime text-black border-2 border-black px-2.5 py-1 rounded shadow-[2px_2px_0px_#000]';
+            } else if (diffDays > 0) {
+                diffBadge.textContent = `IN ${diffDays} DAY${diffDays > 1 ? 'S' : ''}`;
+                diffBadge.className = 'bg-neo-blue text-black border-2 border-black px-2.5 py-1 rounded shadow-[2px_2px_0px_#000]';
+            } else {
+                const absD = Math.abs(diffDays);
+                diffBadge.textContent = `${absD} DAY${absD > 1 ? 'S' : ''} AGO`;
+                diffBadge.className = 'bg-neo-pink text-black border-2 border-black px-2.5 py-1 rounded shadow-[2px_2px_0px_#000]';
+            }
+        }
+
+        // Category Styling Helper
+        function getCategoryBadgeClass(cat) {
+            if (cat === 'DKV') return 'bg-neo-pink text-black';
+            if (cat === 'SCHOOL') return 'bg-neo-purple text-black';
+            return 'bg-neo-blue text-black';
+        }
+
+        function getCategoryDotClass(cat) {
+            if (cat === 'DKV') return 'bg-neo-pink';
+            if (cat === 'SCHOOL') return 'bg-neo-purple';
+            return 'bg-neo-blue';
+        }
+
+        // Render Monthly Interactive Calendar with Task Dots
+        function renderCalendar() {
+            const year = viewDate.getFullYear();
+            const month = viewDate.getMonth();
+            const today = new Date();
+
+            document.getElementById('cal-header-title').textContent = `${ID_MONTHS[month]} ${year}`;
+
+            const firstDay = new Date(year, month, 1).getDay();
+            const startOffset = firstDay === 0 ? 6 : firstDay - 1;
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const prevMonthDays = new Date(year, month, 0).getDate();
+
+            const grid = document.getElementById('calendar-grid');
+            grid.innerHTML = '';
+
+            // Trailing days from previous month
+            for (let i = startOffset - 1; i >= 0; i--) {
+                const cell = document.createElement('div');
+                cell.className = 'py-2.5 sm:py-3 text-center rounded-lg border-2 border-transparent text-[var(--text-muted)] opacity-80 select-none';
+                cell.textContent = prevMonthDays - i;
+                cell.setAttribute('aria-hidden', 'true');
+                grid.appendChild(cell);
+            }
+
+            // Current month days
+            for (let d = 1; d <= daysInMonth; d++) {
+                const cellDate = new Date(year, month, d);
+                const cellKey = toDateKey(cellDate);
+                const dayTasks = tasks.filter(t => t.dateKey === cellKey);
+
+                const isToday = d === today.getDate() && month === today.getMonth() && year === today.getFullYear();
+                const isSelected = d === selectedDate.getDate() && month === selectedDate.getMonth() && year === selectedDate.getFullYear();
+
+                const btn = document.createElement('button');
+                btn.className = 'relative py-2 sm:py-2.5 rounded-lg flex flex-col items-center justify-center gap-1 transition-transform ';
+
+                if (isSelected && isToday) {
+                    btn.className += 'bg-neo-lime text-black border-[2.5px] border-black shadow-[3px_3px_0px_#000] font-bold scale-105';
+                } else if (isSelected) {
+                    btn.className += 'bg-neo-yellow text-black border-[2.5px] border-black shadow-[3px_3px_0px_#000] font-bold scale-105';
+                } else if (isToday) {
+                    btn.className += 'bg-neo-lime/70 text-black border-[2.5px] border-black font-bold';
+                } else {
+                    btn.className += 'bg-[var(--bg-main)] border-2 border-[var(--border-color)] hover:bg-neo-purple hover:text-black hover:border-black';
+                }
+
+                const numSpan = document.createElement('span');
+                numSpan.textContent = d;
+                btn.appendChild(numSpan);
+
+                const dayLabel = `${ID_DAYS_TITLE[cellDate.getDay()]}, ${d} ${ID_MONTHS_TITLE[month]} ${year}`;
+                btn.setAttribute('aria-label', `${dayLabel}${dayTasks.length ? ', ' + dayTasks.length + ' tugas' : ''}`);
+                if (isSelected) {
+                    btn.setAttribute('aria-current', 'date');
+                    btn.setAttribute('aria-pressed', 'true');
+                } else {
+                    btn.setAttribute('aria-pressed', 'false');
+                }
+
+                // Visual Task Indicator Dots on Calendar Date
+                if (dayTasks.length > 0) {
+                    const dotsWrap = document.createElement('div');
+                    dotsWrap.className = 'flex items-center gap-0.5 h-2';
+                    dayTasks.slice(0, 3).forEach(t => {
+                        const dot = document.createElement('span');
+                        dot.className = `w-2 h-2 rounded-full border border-black ${t.done ? 'bg-neutral-400' : getCategoryDotClass(t.category)}`;
+                        dotsWrap.appendChild(dot);
+                    });
+                    btn.appendChild(dotsWrap);
+                } else {
+                    const spacer = document.createElement('div');
+                    spacer.className = 'h-2';
+                    btn.appendChild(spacer);
+                }
+
+                btn.addEventListener('click', () => {
+                    selectedDate = new Date(year, month, d);
+                    updateDateInspector(selectedDate);
+                    renderCalendar();
+                    renderSelectedDateAgenda();
+                });
+
+                grid.appendChild(btn);
+            }
+
+            // Leading days from next month
+            const totalCells = startOffset + daysInMonth;
+            const remaining = totalCells <= 35 ? 35 - totalCells : 42 - totalCells;
+            for (let i = 1; i <= remaining; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'py-2.5 sm:py-3 text-center rounded-lg border-2 border-transparent text-[var(--text-muted)] opacity-80 select-none';
+                cell.textContent = i;
+                cell.setAttribute('aria-hidden', 'true');
+                grid.appendChild(cell);
+            }
+        }
+
+        // Render Selected Date Agenda (Synced with Calendar)
+        function renderSelectedDateAgenda() {
+            const key = toDateKey(selectedDate);
+            const listEl = document.getElementById('selected-date-agenda-list');
+            const dayTasks = tasks
+                .filter(t => t.dateKey === key)
+                .sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+
+            document.getElementById('agenda-count-pill').textContent = `${dayTasks.length} ITEM${dayTasks.length !== 1 ? 'S' : ''}`;
+            listEl.innerHTML = '';
+
+            if (dayTasks.length === 0) {
+                listEl.innerHTML = `
+                    <div class="p-6 text-center border-2 border-dashed border-[var(--border-color)] rounded-lg bg-[var(--bg-main)]">
+                        <div class="font-display font-bold text-base uppercase mb-1">BELUM ADA JADWAL</div>
+                        <p class="font-mono text-xs text-[var(--text-muted)]">Gunakan form di atas untuk menambahkan deadline atau jadwal di tanggal ini.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            dayTasks.forEach(task => {
+                const item = document.createElement('div');
+                item.className = `p-3 rounded-lg border-2 border-[var(--border-color)] shadow-[3px_3px_0px_var(--shadow-color)] flex items-start justify-between gap-2.5 transition-opacity ${task.done ? 'opacity-60 bg-[var(--bg-main)]' : 'bg-neo-card'}`;
+
+                item.innerHTML = `
+                    <div class="flex items-start gap-2.5 min-w-0">
+                        <button onclick="toggleTaskDone('${task.id}')" class="mt-0.5 w-5 h-5 rounded border-2 border-black flex items-center justify-center shrink-0 font-mono text-xs font-bold ${task.done ? 'bg-neo-lime text-black' : 'bg-white text-black'}" title="Tandai Selesai">
+                            ${task.done ? '✓' : ''}
+                        </button>
+                        <div class="min-w-0">
+                            <div class="font-display font-bold text-sm leading-snug ${task.done ? 'line-through' : ''}">${escapeHtml(task.title)}</div>
+                            <div class="flex flex-wrap items-center gap-1.5 mt-1.5 font-mono text-[10px] font-bold">
+                                <span class="bg-neo-yellow text-black border border-black px-1.5 py-0.2 rounded">⏰ ${task.time || 'ALL DAY'}</span>
+                                <span class="${getCategoryBadgeClass(task.category)} border border-black px-1.5 py-0.2 rounded">${task.category}</span>
+                                <span class="bg-white text-black border border-black px-1.5 py-0.2 rounded">${task.tool}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="deleteTask('${task.id}')" class="w-7 h-7 rounded border-2 border-black bg-neo-pink text-black font-mono text-xs font-bold shrink-0 hover:opacity-80" title="Hapus">
+                        ×
+                    </button>
+                `;
+                listEl.appendChild(item);
+            });
+        }
+
+        // Urutan project yang sedang tampil (dipakai grid + modal)
+        function getVisibleTasks() {
+            return tasks
+                .filter(t => activeFilter === 'ALL' || t.category === activeFilter)
+                .sort((a, b) => (a.dateKey || '').localeCompare(b.dateKey || '') || (a.time || '').localeCompare(b.time || ''));
+        }
+
+        function projectImageFor(cat) {
+            if (cat === 'DKV') return 'assets/project-dkv.svg';
+            if (cat === 'SCHOOL') return 'assets/project-school.svg';
+            return 'assets/project-event.svg';
+        }
+
+        // Render Master Dashboard Task Board & Stats
+        function renderMasterDashboard() {
+            const grid = document.getElementById('master-task-grid');
+            const todayKey = toDateKey(new Date());
+
+            // Update Stats Counters
+            const total = tasks.length;
+            const doneCount = tasks.filter(t => t.done).length;
+            const pendingCount = total - doneCount;
+            const todayActiveCount = tasks.filter(t => t.dateKey === todayKey && !t.done).length;
+
+            document.getElementById('stat-total-tasks').textContent = total;
+            document.getElementById('stat-done-tasks').textContent = doneCount;
+            document.getElementById('stat-pending-tasks').textContent = pendingCount;
+            document.getElementById('hero-active-tasks-badge').textContent = `${todayActiveCount} ACTIVE TASK${todayActiveCount !== 1 ? 'S' : ''} TODAY`;
+
+            const filtered = getVisibleTasks();
+
+            grid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="md:col-span-2 p-8 text-center border-2 border-dashed border-[var(--border-color)] rounded-xl bg-[var(--bg-main)]">
+                        <div class="font-display font-bold text-lg uppercase mb-1">TIDAK ADA TUGAS DI KATEGORI INI</div>
+                        <p class="font-mono text-xs text-[var(--text-muted)]">Pilih tanggal di kalender lalu tambahkan jadwal atau proyek baru.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(task => {
+                const dObj = parseDateKey(task.dateKey);
+                const formattedDate = `${dObj.getDate()} ${SHORT_MONTHS[dObj.getMonth()]} ${dObj.getFullYear()}`;
+                const isSelectedDate = task.dateKey === toDateKey(selectedDate);
+                const img = projectImageFor(task.category);
+
+                const card = document.createElement('article');
+                card.className = `project-card neo-border neo-shadow rounded-xl overflow-hidden flex flex-col ${task.done ? 'opacity-60 bg-[var(--bg-main)]' : 'bg-neo-card'}`;
+                card.dataset.taskId = task.id;
+                card.dataset.cursor = 'OPEN';
+                card.setAttribute('data-reveal', '');
+
+                card.innerHTML = `
+                    <div class="tilt flex flex-col h-full">
+                        <button type="button" class="project-open relative block w-full overflow-hidden border-b-[2.5px] border-[var(--border-color)] text-left" data-cursor="ZOOM" aria-haspopup="dialog" aria-expanded="false" aria-label="${escapeHtml(task.category)} ZOOM — Buka detail project: ${escapeHtml(task.title)}">
+                            <img src="${img}" alt="Ilustrasi project ${escapeHtml(task.category)}: ${escapeHtml(task.title)}"
+                                 width="800" height="450" loading="lazy" decoding="async"
+                                 class="project-img w-full h-32 sm:h-36 object-cover block">
+                            <span class="absolute top-2 left-2 ${getCategoryBadgeClass(task.category)} border-2 border-black px-2 py-0.5 font-mono text-[9px] font-bold">${task.category}</span>
+                            <span class="zoom-hint absolute bottom-2 right-2 bg-neo-lime border-2 border-black px-2 py-0.5 font-mono text-[9px] font-bold text-black">⤢ ZOOM</span>
+                        </button>
+
+                        <div class="p-4 flex flex-col justify-between gap-3 flex-1">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-2.5">
+                                    <button onclick="jumpToTaskDate('${task.dateKey}')" class="font-mono text-[10px] font-bold px-2 py-0.5 rounded border border-black ${isSelectedDate ? 'bg-neo-lime text-black' : 'bg-neo-yellow text-black'} hover:underline" title="Lihat tanggal ini di kalender">
+                                        📅 ${formattedDate} • ${task.time || 'ALL DAY'}
+                                    </button>
+                                    <div class="flex items-center gap-1.5">
+                                        <button onclick="toggleTaskDone('${task.id}')" class="w-6 h-6 rounded border-2 border-black font-mono text-xs font-bold flex items-center justify-center ${task.done ? 'bg-neo-lime text-black' : 'bg-white text-black'}" title="Selesai / Belum" aria-label="Tandai selesai: ${escapeHtml(task.title)}" aria-pressed="${task.done}">
+                                            ${task.done ? '✓' : ''}
+                                        </button>
+                                        <button onclick="deleteTask('${task.id}')" class="w-6 h-6 rounded border-2 border-black bg-neo-pink text-black font-mono text-xs font-bold flex items-center justify-center" title="Hapus Tugas" aria-label="Hapus: ${escapeHtml(task.title)}">
+                                            ×
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <h3 class="font-display font-bold text-base sm:text-lg leading-snug ${task.done ? 'line-through' : ''}">
+                                    ${escapeHtml(task.title)}
+                                </h3>
+                            </div>
+
+                            <div class="pt-2.5 border-t-2 border-dashed border-[var(--border-color)] flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] font-bold">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="${getCategoryBadgeClass(task.category)} border border-black px-2 py-0.5 rounded">${task.category}</span>
+                                    <span class="bg-white text-black border border-black px-2 py-0.5 rounded">${task.tool}</span>
+                                </div>
+                                <span class="uppercase ${task.done ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-700 dark:text-amber-300'}">
+                                    ${task.done ? '● COMPLETED' : '○ IN PROGRESS'}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                const openBtn = card.querySelector('.project-open');
+                if (openBtn) {
+                    openBtn.addEventListener('click', () => openProjectModal(task.id, openBtn));
+                }
+
+                grid.appendChild(card);
+                initTilt(card);
+            });
+
+            observeReveals(grid);
+        }
+
+        // Escape HTML Helper
+        function escapeHtml(str) {
+            return String(str ?? '').replace(/[&<>"']/g, m => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[m]));
+        }
+
+        // Task CRUD Operations (Syncs Calendar + Agenda + Dashboard)
+        function syncAllViews() {
+            saveTasks();
+            renderCalendar();
+            renderSelectedDateAgenda();
+            renderMasterDashboard();
+        }
+
+        function toggleTaskDone(id) {
+            const target = tasks.find(t => t.id === id);
+            if (target) {
+                target.done = !target.done;
+                syncAllViews();
+                triggerToast(target.done ? 'TASK COMPLETED ✓' : 'TASK REOPENED');
+            }
+        }
+
+        function deleteTask(id) {
+            tasks = tasks.filter(t => t.id !== id);
+            syncAllViews();
+            triggerToast('TASK REMOVED');
+        }
+
+        function clearCompletedTasks() {
+            const before = tasks.length;
+            tasks = tasks.filter(t => !t.done);
+            if (tasks.length < before) {
+                syncAllViews();
+                triggerToast('COMPLETED TASKS CLEARED');
+            } else {
+                triggerToast('NO COMPLETED TASKS');
+            }
+        }
+
+        function jumpToTaskDate(dateKey) {
+            const target = parseDateKey(dateKey);
+            selectedDate = target;
+            viewDate = new Date(target.getFullYear(), target.getMonth(), 1);
+            updateDateInspector(selectedDate);
+            renderCalendar();
+            renderSelectedDateAgenda();
+            renderMasterDashboard();
+            scrollToSection('calendar-section');
+        }
+
+        function setTaskFilter(cat) {
+            activeFilter = cat;
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                btn.className = 'filter-pill bg-neo-card border-2 border-[var(--border-color)] px-3 py-1.5 rounded-md';
+                btn.setAttribute('aria-pressed', 'false');
+            });
+            const activeBtn = document.getElementById(`filter-${cat}`);
+            if (activeBtn) {
+                activeBtn.className = 'filter-pill bg-black text-white border-2 border-black px-3 py-1.5 rounded-md shadow-[2px_2px_0px_#000]';
+                activeBtn.setAttribute('aria-pressed', 'true');
+            }
+            renderMasterDashboard();
+        }
+
+        // Pomodoro Functions
+        function updatePomodoroDisplay() {
+            const mins = Math.floor(pomoSecondsLeft / 60);
+            const secs = pomoSecondsLeft % 60;
+            document.getElementById('pomo-display').textContent =
+                `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            document.getElementById('pomo-sessions').textContent = pomoSessions;
+        }
+
+        function setPomodoroMode(mins, label) {
+            clearInterval(pomoInterval);
+            pomoRunning = false;
+            pomoMinutes = mins;
+            pomoSecondsLeft = mins * 60;
+            updatePomodoroDisplay();
+
+            const startBtn = document.getElementById('pomo-start-btn');
+            startBtn.textContent = '▶ START FOCUS';
+            startBtn.classList.remove('bg-neo-yellow');
+            startBtn.classList.add('bg-neo-lime');
+
+            document.querySelectorAll('.pomo-mode-btn').forEach(b => {
+                b.classList.remove('bg-black', 'text-white');
+                b.classList.add('bg-white', 'text-black');
+            });
+            const activeModeBtn = document.getElementById(`pomo-mode-${mins}`);
+            if (activeModeBtn) {
+                activeModeBtn.classList.remove('bg-white', 'text-black');
+                activeModeBtn.classList.add('bg-black', 'text-white');
+            }
+            triggerToast(`MODE: ${label}`);
+        }
+
+        document.getElementById('pomo-start-btn').addEventListener('click', () => {
+            const startBtn = document.getElementById('pomo-start-btn');
+            if (!pomoRunning) {
+                pomoRunning = true;
+                startBtn.textContent = '❚❚ PAUSE';
+                startBtn.classList.replace('bg-neo-lime', 'bg-neo-yellow');
+
+                pomoInterval = setInterval(() => {
+                    if (pomoSecondsLeft > 0) {
+                        pomoSecondsLeft--;
+                        updatePomodoroDisplay();
+                    } else {
+                        clearInterval(pomoInterval);
+                        pomoRunning = false;
+                        playFocusChime();
+                        if (pomoMinutes === 25) {
+                            pomoSessions++;
+                            localStorage.setItem(STORAGE_POMO_KEY, String(pomoSessions));
+                        }
+                        pomoSecondsLeft = pomoMinutes * 60;
+                        updatePomodoroDisplay();
+                        startBtn.textContent = '▶ START FOCUS';
+                        startBtn.classList.replace('bg-neo-yellow', 'bg-neo-lime');
+                        triggerToast('🍅 SESSION FINISHED! GREAT WORK!');
+                    }
+                }, 1000);
+            } else {
+                clearInterval(pomoInterval);
+                pomoRunning = false;
+                startBtn.textContent = '▶ RESUME';
+                startBtn.classList.replace('bg-neo-yellow', 'bg-neo-lime');
+            }
+        });
+
+        document.getElementById('pomo-reset-btn').addEventListener('click', () => {
+            clearInterval(pomoInterval);
+            pomoRunning = false;
+            pomoSecondsLeft = pomoMinutes * 60;
+            updatePomodoroDisplay();
+            const startBtn = document.getElementById('pomo-start-btn');
+            startBtn.textContent = '▶ START FOCUS';
+            startBtn.classList.remove('bg-neo-yellow');
+            startBtn.classList.add('bg-neo-lime');
+        });
+
+        // Quick Task Form Submit Handler
+        document.getElementById('quick-task-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const titleInput = document.getElementById('task-title-input');
+            const title = titleInput.value.trim();
+            if (!title) return;
+
+            const newTask = {
+                id: 't-' + Date.now(),
+                title,
+                dateKey: toDateKey(selectedDate),
+                time: document.getElementById('task-time-input').value || '12:00',
+                category: document.getElementById('task-cat-input').value,
+                tool: document.getElementById('task-tool-input').value,
+                done: false
+            };
+
+            tasks.push(newTask);
+            titleInput.value = '';
+            syncAllViews();
+            triggerToast(`ADDED TO ${newTask.dateKey}`);
+        });
+
+        // Scratchpad Auto-Save
+        const scratchpadEl = document.getElementById('quick-scratchpad');
+        const noteBadgeEl = document.getElementById('note-saved-badge');
+        scratchpadEl.value = localStorage.getItem(STORAGE_NOTES_KEY) || '• Cek proporsi grid & kerning poster\n• Siapkan asset vector sebelum jam 17:00\n• Backup file kerja ke cloud';
+
+        scratchpadEl.addEventListener('input', () => {
+            noteBadgeEl.textContent = 'SAVING...';
+            localStorage.setItem(STORAGE_NOTES_KEY, scratchpadEl.value);
+            setTimeout(() => {
+                noteBadgeEl.textContent = 'AUTO-SAVED';
+            }, 350);
+        });
+
+        // General UI Event Listeners
+        document.getElementById('theme-toggle').addEventListener('click', () => toggleTheme());
+
+        document.getElementById('btn-format-toggle').addEventListener('click', () => {
+            is24Hour = !is24Hour;
+            document.getElementById('label-format').textContent = is24Hour ? '24H' : '12H';
+            updateLiveClock();
+        });
+
+        document.getElementById('btn-ms-toggle').addEventListener('click', () => {
+            showMilliseconds = !showMilliseconds;
+            document.getElementById('label-ms').textContent = showMilliseconds ? 'ON' : 'OFF';
+            document.getElementById('clock-ms-box').classList.toggle('hidden', !showMilliseconds);
+        });
+
+        document.getElementById('cal-prev-btn').addEventListener('click', () => shiftMonth(-1));
+        document.getElementById('cal-next-btn').addEventListener('click', () => shiftMonth(1));
+
+        document.getElementById('btn-reset-today').addEventListener('click', () => {
+            viewDate = new Date();
+            selectedDate = new Date();
+            renderCalendar();
+            updateDateInspector(selectedDate);
+            renderSelectedDateAgenda();
+            renderMasterDashboard();
+            triggerToast('JUMPED TO TODAY');
+        });
+
+        // ==================== INTERACTION & MOTION ENGINE ====================
+
+        // ---- Navigasi bulan kalender (aman untuk bulan pendek) ----
+        function shiftMonth(delta) {
+            viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() + delta, 1);
+            renderCalendar();
+        }
+
+        // ---- Tema: default ikut sistem, disimpan, theme-color, View Transitions ----
+        const THEME_KEY = 'riko_time_os_theme';
+        const themeMedia = window.matchMedia('(prefers-color-scheme: dark)');
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        function currentTheme() {
+            return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        }
+
+        function applyTheme(theme, animate, persist) {
+            const dark = theme === 'dark';
+            document.documentElement.classList.toggle('dark', dark);
+
+            const moon = document.getElementById('icon-moon');
+            const sun = document.getElementById('icon-sun');
+            moon.classList.toggle('hidden', dark);
+            sun.classList.toggle('hidden', !dark);
+
+            const meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', dark ? '#121212' : '#F9F9F6');
+
+            const btn = document.getElementById('theme-toggle');
+            btn.setAttribute('aria-pressed', String(dark));
+            btn.setAttribute('aria-label', dark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap');
+
+            if (animate) {
+                const icon = dark ? sun : moon;
+                icon.classList.remove('pop');
+                void icon.offsetWidth;
+                icon.classList.add('pop');
+                icon.addEventListener('animationend', function () { icon.classList.remove('pop'); }, { once: true });
+            }
+
+            try { if (persist) localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+        }
+
+        let themeBusy = false;
+
+        function themeFallback(next) {
+            applyTheme(next, true, true);
+            const body = document.body;
+            body.classList.remove('theme-fade-fallback');
+            void body.offsetWidth;
+            body.classList.add('theme-fade-fallback');
+            body.addEventListener('animationend', function handler(e) {
+                if (e.target === body) body.classList.remove('theme-fade-fallback');
+            }, { once: true });
+        }
+
+        function toggleTheme() {
+            const next = currentTheme() === 'dark' ? 'light' : 'dark';
+            const btn = document.getElementById('theme-toggle');
+
+            if (document.startViewTransition && !reduceMotion.matches && !themeBusy) {
+                const rect = btn.getBoundingClientRect();
+                const x = rect.left + rect.width / 2;
+                const y = rect.top + rect.height / 2;
+                const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+                const root = document.documentElement;
+                root.style.setProperty('--tx', x + 'px');
+                root.style.setProperty('--ty', y + 'px');
+                root.style.setProperty('--tr', radius + 'px');
+
+                let vt;
+                try {
+                    vt = document.startViewTransition(function () { applyTheme(next, true, true); });
+                } catch (err) {
+                    themeFallback(next);
+                    return;
+                }
+
+                themeBusy = true;
+                const release = function () { themeBusy = false; };
+                if (vt && vt.finished && vt.finished.then) vt.finished.then(release, release);
+                window.setTimeout(release, 1200);
+            } else {
+                themeFallback(next);
+            }
+        }
+
+        // ---- Scroll reveal (IntersectionObserver + stagger) ----
+        const revealObserver = ('IntersectionObserver' in window)
+            ? new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' })
+            : null;
+
+        function observeReveals(root) {
+            const scope = root || document;
+            scope.querySelectorAll('[data-reveal]:not(.is-visible)').forEach(function (el) {
+                if (!el.style.getPropertyValue('--reveal-delay')) {
+                    const siblings = el.parentElement
+                        ? Array.prototype.filter.call(el.parentElement.children, function (c) { return c.hasAttribute('data-reveal'); })
+                        : [];
+                    const idx = Math.max(siblings.indexOf(el), 0);
+                    el.style.setProperty('--reveal-delay', Math.min(idx * 45, 280) + 'ms');
+                }
+                if (revealObserver) revealObserver.observe(el);
+                else el.classList.add('is-visible');
+            });
+        }
+
+        // ---- 3D tilt pada kartu project ----
+        function initTilt(card) {
+            if (card.dataset.tiltReady === '1') return;
+            const inner = card.querySelector('.tilt');
+            if (!inner) return;
+            card.dataset.tiltReady = '1';
+
+            card.addEventListener('mousemove', function (e) {
+                if (reduceMotion.matches) return;
+                const rect = card.getBoundingClientRect();
+                const px = (e.clientX - rect.left) / rect.width - 0.5;
+                const py = (e.clientY - rect.top) / rect.height - 0.5;
+                inner.style.setProperty('--ry', (px * 7).toFixed(2) + 'deg');
+                inner.style.setProperty('--rx', (-py * 7).toFixed(2) + 'deg');
+            });
+
+            card.addEventListener('mouseleave', function () {
+                inner.style.setProperty('--rx', '0deg');
+                inner.style.setProperty('--ry', '0deg');
+            });
+        }
+
+        // ---- Custom cursor ----
+        function initCursor() {
+            const ring = document.getElementById('cursor-ring');
+            const label = document.getElementById('cursor-label');
+            if (!ring || !label) return;
+            if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+            if (reduceMotion.matches) return;
+
+            document.documentElement.classList.add('cursor-ready');
+
+            let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+            let cx = mx, cy = my;
+
+            (function loop() {
+                cx += (mx - cx) * 0.32;
+                cy += (my - cy) * 0.32;
+                ring.style.transform = 'translate3d(' + cx + 'px, ' + cy + 'px, 0) translate(-50%, -50%)';
+                label.style.transform = 'translate3d(' + (cx + 14) + 'px, ' + (cy + 14) + 'px, 0)';
+                requestAnimationFrame(loop);
+            })();
+
+            window.addEventListener('mousemove', function (e) {
+                mx = e.clientX;
+                my = e.clientY;
+                ring.classList.add('is-active');
+
+                const target = (e.target instanceof Element) ? e.target.closest('[data-cursor]') : null;
+                const text = target ? target.getAttribute('data-cursor') : '';
+                if (text) {
+                    label.textContent = text;
+                    label.classList.add('show');
+                    ring.classList.add('is-hover');
+                } else {
+                    label.classList.remove('show');
+                    ring.classList.remove('is-hover');
+                }
+            }, { passive: true });
+
+            window.addEventListener('mousedown', function () { ring.classList.add('is-down'); });
+            window.addEventListener('mouseup', function () { ring.classList.remove('is-down'); });
+            window.addEventListener('blur', function () { ring.classList.remove('is-down'); });
+            document.addEventListener('mouseleave', function () {
+                ring.classList.remove('is-active');
+                label.classList.remove('show');
+            });
+        }
+
+        // ---- Back to top ----
+        function initBackToTop() {
+            const btn = document.getElementById('back-to-top');
+            if (!btn) return;
+            const onScroll = function () { btn.classList.toggle('show', window.scrollY > 700); };
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+        }
+
+        // ---- Nav underline aktif mengikuti section ----
+        function initNavSpy() {
+            const links = Array.prototype.slice.call(document.querySelectorAll('.nav-link[data-nav]'));
+            const sections = links.map(function (l) { return document.getElementById(l.getAttribute('data-nav')); }).filter(Boolean);
+            if (!('IntersectionObserver' in window) || !sections.length) return;
+
+            const setActive = function (id) {
+                links.forEach(function (l) {
+                    if (l.getAttribute('data-nav') === id) l.setAttribute('aria-current', 'page');
+                    else l.removeAttribute('aria-current');
+                });
+            };
+
+            const spy = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) setActive(entry.target.id);
+                });
+            }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+
+            sections.forEach(function (s) { spy.observe(s); });
+        }
+
+        // ---- Project detail modal ----
+        let modalTaskId = null;
+        let modalTrigger = null;
+
+        function openProjectModal(id, trigger) {
+            const list = getVisibleTasks();
+            let task = list.find(function (t) { return t.id === id; });
+            if (!task) task = tasks.find(function (t) { return t.id === id; });
+            if (!task) return;
+
+            const modal = document.getElementById('project-modal');
+            const wasOpen = modal.classList.contains('is-open');
+            const idx = list.findIndex(function (t) { return t.id === task.id; });
+
+            modalTaskId = task.id;
+            if (trigger) modalTrigger = trigger;
+
+            const img = document.getElementById('modal-img');
+            img.src = projectImageFor(task.category);
+            img.alt = 'Ilustrasi project ' + task.category + ': ' + task.title;
+
+            document.getElementById('modal-title').textContent = task.title;
+            document.getElementById('modal-index').textContent = (idx >= 0 ? idx + 1 : 1) + ' / ' + Math.max(list.length, 1);
+            document.getElementById('modal-desc').textContent = task.done
+                ? 'Status: COMPLETED — tersimpan otomatis di browser (localStorage).'
+                : 'Status: IN PROGRESS — tandai selesai dari kartu bila sudah rampung.';
+
+            document.getElementById('modal-meta').innerHTML =
+                '<span class="bg-neo-yellow text-black border border-black px-2 py-0.5 rounded">📅 ' + task.dateKey + '</span>' +
+                '<span class="bg-neo-lime text-black border border-black px-2 py-0.5 rounded">⏰ ' + (task.time || 'ALL DAY') + '</span>' +
+                '<span class="' + getCategoryBadgeClass(task.category) + ' border border-black px-2 py-0.5 rounded">' + task.category + '</span>' +
+                '<span class="bg-white text-black border border-black px-2 py-0.5 rounded">' + task.tool + '</span>';
+
+            modal.classList.add('is-open');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            if (trigger) trigger.setAttribute('aria-expanded', 'true');
+
+            if (!wasOpen) {
+                window.setTimeout(function () { document.getElementById('modal-close').focus(); }, 80);
+            }
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('project-modal');
+            if (!modal.classList.contains('is-open')) return;
+            modal.classList.remove('is-open');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+            document.querySelectorAll('.project-open[aria-expanded="true"]').forEach(function (c) {
+                c.setAttribute('aria-expanded', 'false');
+            });
+            modalTaskId = null;
+            if (modalTrigger && typeof modalTrigger.focus === 'function') modalTrigger.focus();
+            modalTrigger = null;
+        }
+
+        function navigateModal(dir) {
+            if (!modalTaskId) return;
+            const list = getVisibleTasks();
+            if (!list.length) return;
+            let i = list.findIndex(function (t) { return t.id === modalTaskId; });
+            if (i === -1) i = 0;
+            i = (i + dir + list.length) % list.length;
+            openProjectModal(list[i].id, modalTrigger);
+        }
+
+        document.getElementById('modal-close').addEventListener('click', closeProjectModal);
+        document.getElementById('modal-backdrop').addEventListener('click', closeProjectModal);
+        document.getElementById('modal-prev').addEventListener('click', function () { navigateModal(-1); });
+        document.getElementById('modal-next').addEventListener('click', function () { navigateModal(1); });
+
+        document.addEventListener('keydown', function (e) {
+            const modal = document.getElementById('project-modal');
+            const open = modal.classList.contains('is-open');
+
+            if (e.key === 'Escape' && open) {
+                closeProjectModal();
+                return;
+            }
+            if (!open) return;
+
+            if (e.key === 'ArrowRight') { e.preventDefault(); navigateModal(1); }
+            else if (e.key === 'ArrowLeft') { e.preventDefault(); navigateModal(-1); }
+            else if (e.key === 'Tab') {
+                const focusables = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+                if (!focusables.length) return;
+                const first = focusables[0];
+                const last = focusables[focusables.length - 1];
+                if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+            }
+        });
+
+        // Initialize App
+        window.addEventListener('DOMContentLoaded', () => {
+            applyTheme(localStorage.getItem(THEME_KEY) || (themeMedia.matches ? 'dark' : 'light'), false, false);
+            updateLiveClock();
+            renderCalendar();
+            updateDateInspector(selectedDate);
+            renderSelectedDateAgenda();
+            renderMasterDashboard();
+            updatePomodoroDisplay();
+            observeReveals();
+            initCursor();
+            initBackToTop();
+            initNavSpy();
+            setInterval(updateLiveClock, 50);
+            if (themeMedia.addEventListener) {
+                themeMedia.addEventListener('change', function (e) {
+                    if (!localStorage.getItem(THEME_KEY)) applyTheme(e.matches ? 'dark' : 'light', false, false);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

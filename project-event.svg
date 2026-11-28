@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Thumbnail event dan konten kampus">
+  <rect width="800" height="450" fill="#93C5FD"/>
+  <rect x="40" y="40" width="720" height="370" fill="none" stroke="#0A0A0A" stroke-width="8"/>
+  <g transform="translate(120 120)">
+    <path d="M0 90l210-90v220L0 130z" fill="#FDE047" stroke="#0A0A0A" stroke-width="8"/>
+    <rect x="-60" y="84" width="66" height="66" fill="#F88B9D" stroke="#0A0A0A" stroke-width="8"/>
+    <path d="M60 140v90" stroke="#0A0A0A" stroke-width="10"/>
+    <path d="M240 30c40 26 40 120 0 146" fill="none" stroke="#0A0A0A" stroke-width="10" stroke-linecap="round"/>
+    <path d="M280 0c62 42 62 178 0 220" fill="none" stroke="#0A0A0A" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <g transform="rotate(-4 620 120)">
+    <rect x="520" y="70" width="200" height="70" fill="#B4F43E" stroke="#0A0A0A" stroke-width="8"/>
+    <text x="620" y="118" font-family="monospace" font-size="30" font-weight="700" text-anchor="middle" fill="#0A0A0A">LIVE!</text>
+  </g>
+  <g transform="rotate(3 600 330)">
+    <rect x="480" y="290" width="240" height="56" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="6"/>
+    <text x="600" y="326" font-family="monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#0A0A0A">EVENT • CAMPUS</text>
+  </g>
+</svg>
