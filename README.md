@@ -1,4 +1,4 @@
-# RIKO PRIYO // TIME OS
+# RIKO PRIYO // DASHBOARD
 
 > Neobrutalist creative dashboard — live digital clock, interactive task calendar, pomodoro focus studio, project tracker, and world clocks. Built as a single-file, offline-friendly web app.
 
@@ -12,7 +12,8 @@
 - **Live chronos** — real-time clock with 12/24H toggle, milliseconds, ISO/Unix/epoch quick copy, day-of-year & week number.
 - **Synced calendar** — click any date to view/add tasks; tasks appear as colored dots on the monthly grid; jump-to-date from project cards.
 - **Creative dashboard** — filterable project/task board (DKV / School / Event), KPI counters, annual & daily progress bars, toolkit skill mastery.
-- **Pomodoro studio** — 25/5/15 minute modes, session counter, creative scratchpad with auto-save.
+- **Softmodification Studio** — 25/5/15 minute modes (pomodoro), session counter, creative scratchpad with auto-save.
+- **Weather, Sun & Prayer** — current weather, 24h temperature chart, hourly & 7-day forecast, sunrise/sunset sun-arc, rain-radar map, and today's prayer times (Kemenag).
 - **World clocks** — Surabaya (WIB), Tokyo, London, New York.
 - **Theme** — light/dark, follows system by default, persisted in `localStorage`, address-bar color syncs.
 - **Motion system** — 18 micro-interactions: hero rise-in, scroll reveal with stagger, 3D tilt, hover lift, image zoom, card press, skill tiles, brutal buttons, polaroid, OS folders, nav underline, marquee, modal pop, circular theme reveal, custom cursor, back-to-top, skip link, zoom hint.

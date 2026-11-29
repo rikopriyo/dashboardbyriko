@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RIKO PRIYO // TIME OS — Neobrutalist Digital Date & Clock</title>
+    <title>RIKO PRIYO // DASHBOARD — Neobrutalist Digital Date & Clock</title>
 
     <!-- ==================== SEO & SOCIAL ==================== -->
-    <meta name="description" content="Dashboard kreatif Riko Priyo: jam digital live, kalender tugas interaktif, pomodoro focus timer, dan project tracker untuk workflow DKV dalam satu TIME OS.">
+    <meta name="description" content="Dashboard kreatif Riko Priyo: jam digital live, kalender tugas interaktif, focus timer, dan project tracker untuk workflow DKV dalam satu dashboard.">
     <meta name="author" content="Riko Priyo">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://rikopriyo.dev/">
 
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="RIKO PRIYO // TIME OS">
-    <meta property="og:title" content="RIKO PRIYO // TIME OS — Creative Dashboard">
-    <meta property="og:description" content="Jam digital live, kalender tugas interaktif, pomodoro timer, dan project tracker untuk workflow DKV.">
+    <meta property="og:site_name" content="RIKO PRIYO // DASHBOARD">
+    <meta property="og:title" content="RIKO PRIYO // DASHBOARD — Creative Dashboard">
+    <meta property="og:description" content="Jam digital live, kalender tugas interaktif, focus timer, dan project tracker untuk workflow DKV.">
     <meta property="og:url" content="https://rikopriyo.dev/">
     <meta property="og:image" content="https://rikopriyo.dev/assets/ceasar-riko.jpg">
     <meta property="og:image:width" content="400">
@@ -22,7 +22,7 @@
     <meta property="og:locale" content="id_ID">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="RIKO PRIYO // TIME OS — Creative Dashboard">
+    <meta name="twitter:title" content="RIKO PRIYO // DASHBOARD — Creative Dashboard">
     <meta name="twitter:description" content="Jam digital live, kalender tugas interaktif, pomodoro timer, dan project tracker untuk workflow DKV.">
     <meta name="twitter:image" content="https://rikopriyo.dev/assets/ceasar-riko.jpg">
 
@@ -87,6 +87,7 @@
     <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
     <link rel="dns-prefetch" href="https://cdn.tailwindcss.com">
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
     
     <script>
         tailwind.config = {
@@ -529,7 +530,13 @@
             outline-offset: 3px;
         }
 
-        /* Icon tema mengikuti kelas .dark sejak paint pertama (anti-flash) */\n        html.dark #icon-moon { display: none !important; }\n        html.dark #icon-sun { display: block !important; }\n        html:not(.dark) #icon-sun { display: none !important; }\n        html:not(.dark) #icon-moon { display: block !important; }\n\n        /* ---------- Hormati preferensi reduced motion ---------- */
+        /* Icon tema mengikuti kelas .dark sejak paint pertama (anti-flash) */
+        html.dark #icon-moon { display: none !important; }
+        html.dark #icon-sun { display: block !important; }
+        html:not(.dark) #icon-sun { display: none !important; }
+        html:not(.dark) #icon-moon { display: block !important; }
+
+        /* ---------- Hormati preferensi reduced motion ---------- */
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             *, *::before, *::after {
@@ -540,6 +547,77 @@
             html.reveal-ready [data-reveal] { opacity: 1; transform: none; }
             #cursor-ring, #cursor-label { display: none; }
         }
+
+        /* ============================================================
+           WEATHER & PRAYER
+           ============================================================ */
+        #weather-prayer { scroll-margin-top: 6rem; }
+
+        .wx-card {
+            background: linear-gradient(160deg, #93C5FD 0%, #B5F0C8 58%, #FDE047 100%);
+        }
+        html.dark .wx-card {
+            background: linear-gradient(160deg, #1B3A5C 0%, #14402D 58%, #4A3B0E 100%);
+            color: #F9F9F6;
+        }
+
+        .wx-map {
+            height: 290px;
+            width: 100%;
+            border: 2.5px solid var(--border-color);
+            border-radius: 0.5rem;
+            z-index: 0;
+            background: #DBEAFE;
+        }
+        .leaflet-container { font-family: 'Space Mono', monospace; }
+        .leaflet-control-attribution { font-size: 8px !important; }
+
+        .wx-emoji {
+            font-size: 3.3rem;
+            line-height: 1;
+            filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.22));
+        }
+
+        .prayer-row {
+            transition: background-color 180ms ease, transform 180ms ease, opacity 180ms ease;
+        }
+        .prayer-row.is-next {
+            background: var(--neo-lime);
+            color: #0A0A0A;
+            transform: translateX(2px);
+        }
+        .prayer-row.is-past { color: #525252; }
+
+        .wx-hour {
+            transition: transform 180ms var(--ease-out), background-color 180ms var(--ease-out);
+        }
+        .wx-hour:hover {
+            transform: translateY(-2px);
+            background: var(--neo-lime);
+        }
+
+        .wx-day {
+            transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+        }
+        .wx-day:hover {
+            transform: translateY(-3px);
+            box-shadow: 5px 5px 0 var(--shadow-color);
+        }
+
+        #wx-chart-line {
+            stroke-dasharray: 1400;
+            stroke-dashoffset: 1400;
+            animation: wxDrawLine 1200ms var(--ease-out) forwards;
+        }
+        @keyframes wxDrawLine { to { stroke-dashoffset: 0; } }
+
+        .wx-pulse { animation: wxPulse 1.6s ease-in-out infinite; }
+        @keyframes wxPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+        }
+
+        .wx-scroll::-webkit-scrollbar { height: 6px; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#B4F43E] selection:text-black">
@@ -574,7 +652,7 @@
             <!-- Left Brand Pill (Lime Green with Black Dot) -->
             <a href="#top" class="bg-neo-lime neo-btn-sm px-3 py-1.5 rounded-md font-mono font-bold text-xs sm:text-sm tracking-tight flex items-center gap-2 shrink-0">
                 <span class="w-2.5 h-2.5 rounded-full bg-black inline-block"></span>
-                <span>RIKO PRIYO <span class="hidden sm:inline">// TIME OS</span></span>
+                <span>RIKO PRIYO <span class="hidden sm:inline">// DASHBOARD</span></span>
             </a>
 
             <!-- Center Navigation Links (Jump to Sections) -->
@@ -583,6 +661,7 @@
                 <a href="#calendar-section" class="nav-link" data-nav="calendar-section">CALENDAR</a>
                 <a href="#creative-dashboard" class="nav-link" data-nav="creative-dashboard">DASHBOARD</a>
                 <a href="#chronometer" class="nav-link" data-nav="chronometer">STUDIO</a>
+                <a href="#weather-prayer" class="nav-link" data-nav="weather-prayer">WEATHER</a>
             </nav>
 
             <!-- Right Controls: Dark Mode Moon Button & Quick Add Event CTA -->
@@ -1157,7 +1236,7 @@
 
                     </div>
 
-                    <!-- RIGHT 4 COLS: POMODORO FOCUS STUDIO + YELLOW STICKY NOTEPAD + WORLD CLOCKS -->
+                    <!-- RIGHT 4 COLS: SOFTMODIFICATION STUDIO + YELLOW STICKY NOTEPAD + WORLD CLOCKS -->
                     <div class="lg:col-span-4 space-y-7">
                         
                         <!-- SOFTMODIFICATION STUDIO (With Web Audio Chime & Session Counter) -->
@@ -1257,6 +1336,135 @@
                 </div>
             </div>
 
+            <!-- ==================== WEATHER & PRAYER ==================== -->
+            <section id="weather-prayer" class="bg-neo-card neo-border neo-shadow-lg rounded-xl p-5 sm:p-6 mb-7">
+                <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+                    <div>
+                        <span class="inline-block bg-neo-blue text-black border-2 border-black px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase shadow-[2px_2px_0px_#000]">
+                            STEP 03 // LIVE SKY &amp; PRAYER SYNC
+                        </span>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight mt-2">WEATHER, SUN &amp; PRAYER TIMES</h2>
+                        <p class="font-mono text-[11px] font-bold text-[var(--text-muted)] mt-1">
+                            Surabaya, Jawa Timur • Open-Meteo + Aladhan (Kemenag) • <span id="wx-updated">belum disinkron</span>
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="wx-status" class="bg-neo-yellow text-black border-2 border-black px-2.5 py-1 font-mono text-[10px] font-bold uppercase wx-pulse">SYNCING…</span>
+                        <button id="wx-refresh" class="bg-neo-lime neo-btn-sm px-3 py-1.5 rounded-md font-mono text-[10px] font-bold uppercase" data-cursor="TOP" aria-label="↻ REFRESH cuaca">↻ REFRESH</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                    <!-- CURRENT WEATHER -->
+                    <div class="lg:col-span-5 wx-card neo-border rounded-xl p-4 sm:p-5 relative overflow-hidden">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="font-mono text-[10px] font-bold uppercase tracking-wider">SURABAYA • NOW</div>
+                                <div class="font-display font-bold text-sm uppercase mt-0.5">JAWA TIMUR, ID</div>
+                            </div>
+                            <span id="wx-local-time" class="bg-black text-white px-2 py-0.5 font-mono text-[9px] font-bold">--:--</span>
+                        </div>
+
+                        <div class="flex items-center gap-3 mt-3">
+                            <div id="wx-emoji" class="wx-emoji">🌤️</div>
+                            <div>
+                                <div class="flex items-start">
+                                    <span id="wx-temp" class="font-display font-bold text-5xl leading-none">--</span>
+                                    <span class="font-display font-bold text-xl">°C</span>
+                                </div>
+                                <div id="wx-desc" class="font-mono text-[11px] font-bold uppercase mt-1">Memuat…</div>
+                                <div class="font-mono text-[10px] opacity-80">Feels like <span id="wx-feels">--</span>°C</div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 mt-4 font-mono text-[9px] font-bold">
+                            <div class="bg-white/75 border border-black rounded p-1.5 text-center">
+                                <div class="opacity-60">HUMIDITY</div>
+                                <div class="text-xs" id="wx-humidity">--%</div>
+                            </div>
+                            <div class="bg-white/75 border border-black rounded p-1.5 text-center">
+                                <div class="opacity-60">WIND</div>
+                                <div class="text-xs" id="wx-wind">-- km/h</div>
+                            </div>
+                            <div class="bg-white/75 border border-black rounded p-1.5 text-center">
+                                <div class="opacity-60">CLOUD</div>
+                                <div class="text-xs" id="wx-cloud">--%</div>
+                            </div>
+                            <div class="bg-white/75 border border-black rounded p-1.5 text-center">
+                                <div class="opacity-60">PRESSURE</div>
+                                <div class="text-xs" id="wx-pressure">-- hPa</div>
+                            </div>
+                            <div class="bg-white/75 border border-black rounded p-1.5 text-center">
+                                <div class="opacity-60">RAIN</div>
+                                <div class="text-xs" id="wx-rain">-- mm</div>
+                            </div>
+                            <div class="bg-white/75 border border-black rounded p-1.5 text-center">
+                                <div class="opacity-60">UV INDEX</div>
+                                <div class="text-xs" id="wx-uv">--</div>
+                            </div>
+                        </div>
+
+                        <!-- SUN ARC -->
+                        <div class="mt-4 bg-white/75 border-2 border-black rounded-lg p-2.5 text-black">
+                            <div class="flex items-center justify-between font-mono text-[10px] font-bold">
+                                <span>🌅 <span id="wx-sunrise">--:--</span></span>
+                                <span class="bg-neo-yellow border border-black px-1.5 py-0.5" id="wx-daylight">--</span>
+                                <span><span id="wx-sunset">--:--</span> 🌇</span>
+                            </div>
+                            <svg viewBox="0 0 240 70" class="w-full h-14 mt-1" aria-hidden="true">
+                                <path d="M10 62 Q120 -6 230 62" fill="none" stroke="#0A0A0A" stroke-width="2.5" stroke-dasharray="4 4"/>
+                                <line x1="10" y1="62" x2="230" y2="62" stroke="#0A0A0A" stroke-width="2.5"/>
+                                <circle id="wx-sun-dot" cx="120" cy="28" r="7" fill="#FDE047" stroke="#0A0A0A" stroke-width="2.5"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- CHART + HOURLY -->
+                    <div class="lg:col-span-4 bg-[var(--bg-main)] neo-border rounded-xl p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-display font-bold text-sm uppercase">24H TEMPERATURE</h3>
+                            <span id="wx-chart-range" class="font-mono text-[10px] font-bold bg-neo-pink border border-black px-1.5 py-0.5">--° / --°</span>
+                        </div>
+                        <svg id="wx-chart" viewBox="0 0 600 170" class="w-full h-40" role="img" aria-label="Grafik suhu 24 jam ke depan">
+                            <defs>
+                                <linearGradient id="wx-grad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#F88B9D" stop-opacity="0.55"/>
+                                    <stop offset="100%" stop-color="#F88B9D" stop-opacity="0"/>
+                                </linearGradient>
+                            </defs>
+                            <g id="wx-chart-grid"></g>
+                            <path id="wx-chart-area" fill="url(#wx-grad)" d=""></path>
+                            <path id="wx-chart-line" fill="none" stroke="#0A0A0A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d=""></path>
+                            <g id="wx-chart-dots"></g>
+                            <g id="wx-chart-labels"></g>
+                        </svg>
+                        <div id="wx-hourly" class="flex gap-1.5 overflow-x-auto pb-1 mt-2 wx-scroll"></div>
+                    </div>
+
+                    <!-- PRAYER TIMES -->
+                    <div class="lg:col-span-3 bg-neo-mint neo-border rounded-xl p-4 text-black">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-display font-bold text-sm uppercase">🕌 PRAYER TIMES</h3>
+                            <span class="bg-white border border-black px-1.5 py-0.5 font-mono text-[9px] font-bold">KEMENAG</span>
+                        </div>
+                        <div class="mt-2 font-mono text-[10px] font-bold bg-white border-2 border-black px-2 py-1.5 shadow-[2px_2px_0_#000]">
+                            NEXT: <span id="prayer-next">--</span> • <span id="prayer-countdown">--</span>
+                        </div>
+                        <div id="prayer-list" class="mt-2 space-y-1"></div>
+                        <p class="font-mono text-[9px] mt-2 opacity-70">Jadwal hari ini • method Kemenag</p>
+                    </div>
+                </div>
+
+                <!-- 7-DAY FORECAST -->
+                <div class="bg-[var(--bg-main)] neo-border rounded-xl p-4 mt-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-display font-bold text-sm uppercase">7-DAY FORECAST</h3>
+                        <span class="bg-neo-purple text-black border border-black px-1.5 py-0.5 font-mono text-[9px] font-bold">SURABAYA</span>
+                    </div>
+                    <div id="wx-daily" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2"></div>
+                </div>
+            </section>
+
             <!-- FOOTER BLOCK (Coral Pink #F88B9D Block - Portfolio Ref Removed) -->
             <footer class="bg-neo-pink border-t-[2.5px] border-[var(--border-color)] p-6 sm:p-10 text-black">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
@@ -1265,7 +1473,7 @@
                             EVERY SECOND COUNTS IN CREATIVE WORK!
                         </h2>
                         <p class="font-mono text-xs sm:text-sm font-bold mt-2.5">
-                            RIKO PRIYO // TIME OS • Surabaya, East Java, Indonesia (-7.2575° S, 112.7521° E)
+                            RIKO PRIYO // DASHBOARD • Surabaya, East Java, Indonesia (-7.2575° S, 112.7521° E)
                         </p>
                     </div>
 
@@ -1309,6 +1517,41 @@
                     <span class="font-mono text-[10px] opacity-60 hidden sm:inline">← / → untuk navigasi • ESC tutup</span>
                     <button id="modal-next" class="bg-neo-card neo-btn-sm px-3 py-2 rounded-md font-mono text-[11px] font-bold" aria-label="Project berikutnya">NEXT →</button>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PRAYER INFO MODAL ==================== -->
+    <div id="prayer-info-modal" class="modal fixed inset-0 z-[90] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="prayer-info-title" aria-hidden="true">
+        <div id="prayer-info-backdrop" class="absolute inset-0 bg-black/60"></div>
+        <div class="modal-panel relative w-full max-w-md bg-neo-card neo-border neo-shadow-lg rounded-xl overflow-hidden">
+            <div class="bg-neo-mint border-b-[2.5px] border-[var(--border-color)] p-4 flex items-center justify-between">
+                <div>
+                    <div class="font-mono text-[9px] font-bold uppercase opacity-70">WAKTU SHOLAT</div>
+                    <h2 id="prayer-info-title" class="font-display font-bold text-xl uppercase leading-tight">SUBUH</h2>
+                </div>
+                <div class="text-right">
+                    <div id="prayer-info-time" class="font-mono font-bold text-2xl">--:--</div>
+                    <div id="prayer-info-rakaat" class="font-mono text-[9px] font-bold opacity-70">-- RAKAAT</div>
+                </div>
+            </div>
+            <div class="p-5 space-y-3">
+                <div>
+                    <div class="font-mono text-[9px] font-bold uppercase opacity-60 mb-1">NIAT (ARAB)</div>
+                    <p id="prayer-info-arab" class="font-display text-lg leading-relaxed text-right" dir="rtl"></p>
+                </div>
+                <div>
+                    <div class="font-mono text-[9px] font-bold uppercase opacity-60 mb-1">LATIN</div>
+                    <p id="prayer-info-latin" class="font-mono text-[11px] font-bold leading-relaxed"></p>
+                </div>
+                <div>
+                    <div class="font-mono text-[9px] font-bold uppercase opacity-60 mb-1">ARTI</div>
+                    <p id="prayer-info-arti" class="font-mono text-[11px] leading-relaxed"></p>
+                </div>
+                <div id="prayer-info-note" class="bg-neo-yellow border-2 border-black px-2.5 py-1.5 font-mono text-[10px] font-bold"></div>
+            </div>
+            <div class="p-4 pt-0">
+                <button id="prayer-info-close" class="w-full bg-neo-card neo-btn-sm py-2 rounded-md font-mono text-[11px] font-bold uppercase" aria-label="Tutup info sholat">TUTUP</button>
             </div>
         </div>
     </div>
@@ -2610,6 +2853,509 @@
             }
         });
 
+        // ==================== WEATHER & PRAYER MODULE ====================
+        const WEATHER_STORAGE_KEY = 'riko_time_os_weather_v1';
+        const WX_LAT = -7.2575;
+        const WX_LON = 112.7521;
+        const WX_TZ = 'Asia/Jakarta';
+
+        const WX_CODES = {
+            0: ['Clear sky', '☀️', '🌙'],
+            1: ['Mainly clear', '🌤️', '🌙'],
+            2: ['Partly cloudy', '⛅', '⛅'],
+            3: ['Overcast', '☁️', '☁️'],
+            45: ['Fog', '🌫️', '🌫️'],
+            48: ['Rime fog', '🌫️', '🌫️'],
+            51: ['Light drizzle', '🌦️', '🌦️'],
+            53: ['Drizzle', '🌦️', '🌦️'],
+            55: ['Dense drizzle', '🌧️', '🌧️'],
+            56: ['Freezing drizzle', '🌧️', '🌧️'],
+            57: ['Freezing drizzle', '🌧️', '🌧️'],
+            61: ['Light rain', '🌦️', '🌦️'],
+            63: ['Rain', '🌧️', '🌧️'],
+            65: ['Heavy rain', '🌧️', '🌧️'],
+            66: ['Freezing rain', '🌧️', '🌧️'],
+            67: ['Freezing rain', '🌧️', '🌧️'],
+            71: ['Light snow', '🌨️', '🌨️'],
+            73: ['Snow', '❄️', '❄️'],
+            75: ['Heavy snow', '❄️', '❄️'],
+            77: ['Snow grains', '🌨️', '🌨️'],
+            80: ['Light showers', '🌦️', '🌦️'],
+            81: ['Showers', '🌧️', '🌧️'],
+            82: ['Violent showers', '⛈️', '⛈️'],
+            85: ['Snow showers', '🌨️', '🌨️'],
+            86: ['Snow showers', '🌨️', '🌨️'],
+            95: ['Thunderstorm', '⛈️', '⛈️'],
+            96: ['Thunder + hail', '⛈️', '⛈️'],
+            99: ['Thunder + hail', '⛈️', '⛈️']
+        };
+
+        function wxInfo(code, isDay) {
+            const entry = WX_CODES[code] || ['Unknown', '🌡️', '🌡️'];
+            return { desc: entry[0], emoji: isDay ? entry[1] : (entry[2] || entry[1]) };
+        }
+
+        function wxSetStatus(text, kind) {
+            const el = document.getElementById('wx-status');
+            if (!el) return;
+            el.textContent = text;
+            el.classList.remove('wx-pulse');
+            el.classList.remove('bg-neo-yellow', 'bg-neo-lime', 'bg-neo-pink');
+            if (kind === 'ok') el.classList.add('bg-neo-lime');
+            else if (kind === 'err') el.classList.add('bg-neo-pink');
+            else { el.classList.add('bg-neo-yellow'); el.classList.add('wx-pulse'); }
+        }
+
+        let weatherData = null;
+        let prayerTimings = null;
+        let wxMap = null;
+        let wxMapLayer = null;
+
+        function wxNowMinutes() {
+            const parts = new Intl.DateTimeFormat('en-GB', { timeZone: WX_TZ, hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+            const h = parseInt(parts.find(p => p.type === 'hour').value, 10);
+            const m = parseInt(parts.find(p => p.type === 'minute').value, 10);
+            return h * 60 + m;
+        }
+
+        function wxTimeToMinutes(str) {
+            if (!str) return null;
+            const clean = String(str).replace(/\s*\(.*\)/, '').trim();
+            const m = clean.match(/^(\d{1,2}):(\d{2})/);
+            if (!m) return null;
+            return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+        }
+
+        function wxFormatMinutes(min) {
+            const h = Math.floor(min / 60) % 24;
+            const m = min % 60;
+            return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+        }
+
+        function wxDuration(min) {
+            const h = Math.floor(min / 60);
+            const m = min % 60;
+            return h + 'j ' + m + 'm';
+        }
+
+        function wxJakartaDateStr(d) {
+            return new Intl.DateTimeFormat('en-CA', { timeZone: WX_TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+        }
+
+        async function loadWeather(force) {
+            const status = document.getElementById('wx-status');
+            wxSetStatus('SYNCING…', 'loading');
+            const cached = (() => { try { return JSON.parse(localStorage.getItem(WEATHER_STORAGE_KEY) || 'null'); } catch (e) { return null; } })();
+
+            let ok = false;
+            try {
+                const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + WX_LAT + '&longitude=' + WX_LON +
+                    '&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m' +
+                    '&hourly=temperature_2m,precipitation_probability,weather_code' +
+                    '&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max,uv_index_max' +
+                    '&timezone=' + encodeURIComponent(WX_TZ) + '&forecast_days=7';
+                const res = await fetch(url);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                weatherData = data;
+
+                // prayer times (today)
+                try {
+                    const d = new Date();
+                    const dd = String(d.getDate()).padStart(2, '0');
+                    const mm = String(d.getMonth() + 1).padStart(2, '0');
+                    const yyyy = d.getFullYear();
+                    const pr = await fetch('https://api.aladhan.com/v1/timings/' + dd + '-' + mm + '-' + yyyy + '?latitude=' + WX_LAT + '&longitude=' + WX_LON + '&method=20');
+                    if (pr.ok) {
+                        const pj = await pr.json();
+                        prayerTimings = pj.data.timings;
+                    }
+                } catch (e) { /* keep cached */ }
+
+                try {
+                    localStorage.setItem(WEATHER_STORAGE_KEY, JSON.stringify({ ts: Date.now(), data: weatherData, prayer: prayerTimings }));
+                } catch (e) {}
+                ok = true;
+            } catch (e) {
+                if (cached && cached.data) {
+                    weatherData = cached.data;
+                    prayerTimings = cached.prayer || prayerTimings;
+                    ok = true;
+                } else {
+                    wxSetStatus('OFFLINE', 'err');
+                    return;
+                }
+            }
+
+            if (ok) {
+                renderWeather();
+                renderPrayer();
+                wxSetStatus(weatherData ? 'LIVE' : 'CACHED', 'ok');
+                const upd = document.getElementById('wx-updated');
+                if (upd) upd.textContent = 'sync ' + new Date().toLocaleTimeString('id-ID', { timeZone: WX_TZ, hour: '2-digit', minute: '2-digit' });
+            }
+        }
+
+        function renderWeather() {
+            if (!weatherData) return;
+            const c = weatherData.current;
+            const isDay = c.is_day === 1;
+            const info = wxInfo(c.weather_code, isDay);
+
+            const tempEl = document.getElementById('wx-temp');
+            if (tempEl) tempEl.textContent = Math.round(c.temperature_2m);
+            const descEl = document.getElementById('wx-desc');
+            if (descEl) descEl.textContent = info.desc.toUpperCase();
+            const emojiEl = document.getElementById('wx-emoji');
+            if (emojiEl) emojiEl.textContent = info.emoji;
+            const feelsEl = document.getElementById('wx-feels');
+            if (feelsEl) feelsEl.textContent = Math.round(c.apparent_temperature);
+
+            const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+            setTxt('wx-humidity', Math.round(c.relative_humidity_2m) + '%');
+            setTxt('wx-wind', Math.round(c.wind_speed_10m) + ' km/h');
+            setTxt('wx-cloud', Math.round(c.cloud_cover) + '%');
+            setTxt('wx-pressure', Math.round(c.pressure_msl) + ' hPa');
+            setTxt('wx-rain', (c.precipitation || 0).toFixed(1) + ' mm');
+            setTxt('wx-uv', (weatherData.daily && weatherData.daily.uv_index_max) ? weatherData.daily.uv_index_max[0].toFixed(1) : '--');
+
+            // sun arc
+            const sunriseStr = weatherData.daily.sunrise[0];
+            const sunsetStr = weatherData.daily.sunset[0];
+            const sunriseMin = wxTimeToMinutes(sunriseStr.split('T')[1]);
+            const sunsetMin = wxTimeToMinutes(sunsetStr.split('T')[1]);
+            const setT = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+            setT('wx-sunrise', wxFormatMinutes(sunriseMin));
+            setT('wx-sunset', wxFormatMinutes(sunsetMin));
+            setT('wx-daylight', wxDuration(sunsetMin - sunriseMin));
+
+            const nowMin = wxNowMinutes();
+            const t = Math.max(0, Math.min(1, (nowMin - sunriseMin) / (sunsetMin - sunriseMin)));
+            const x = (1 - t) * (1 - t) * 10 + 2 * (1 - t) * t * 120 + t * t * 230;
+            const y = (1 - t) * (1 - t) * 62 + 2 * (1 - t) * t * (-6) + t * t * 62;
+            const dot = document.getElementById('wx-sun-dot');
+            if (dot) { dot.setAttribute('cx', x.toFixed(1)); dot.setAttribute('cy', y.toFixed(1)); dot.setAttribute('fill', (nowMin >= sunriseMin && nowMin <= sunsetMin) ? '#FDE047' : '#9E8CFC'); }
+
+            // chart
+            renderWeatherChart();
+            renderHourly();
+            renderDaily();
+        }
+
+        function renderWeatherChart() {
+            if (!weatherData) return;
+            const hourly = weatherData.hourly;
+            const now = new Date();
+            const currentHourStr = wxJakartaDateStr(now) + 'T' + String(now.getHours()).padStart(2, '0') + ':00';
+            let startIdx = hourly.time.findIndex(t => t >= currentHourStr);
+            if (startIdx < 0) startIdx = 0;
+            const temps = hourly.temperature_2m.slice(startIdx, startIdx + 24);
+            if (!temps.length) return;
+
+            const labels = hourly.time.slice(startIdx, startIdx + 24).map(t => t.slice(11, 16));
+            const padL = 34, padR = 10, padT = 12, padB = 26;
+            const W = 600, H = 170;
+            const innerW = W - padL - padR;
+            const innerH = H - padT - padB;
+            const min = Math.min(...temps);
+            const max = Math.max(...temps);
+            const range = (max - min) || 1;
+            const pts = temps.map((v, i) => ({
+                x: padL + (i / (temps.length - 1)) * innerW,
+                y: padT + (1 - (v - min) / range) * innerH,
+                v: v, h: labels[i]
+            }));
+
+            // smooth path via cubic bezier (midpoint)
+            let d = 'M ' + pts[0].x + ' ' + pts[0].y;
+            for (let i = 0; i < pts.length - 1; i++) {
+                const p0 = pts[i], p1 = pts[i + 1];
+                const cp1x = p0.x + (p1.x - p0.x) / 2;
+                const cp1y = p0.y;
+                const cp2x = p0.x + (p1.x - p0.x) / 2;
+                const cp2y = p1.y;
+                d += ' C ' + cp1x + ' ' + cp1y + ', ' + cp2x + ' ' + cp2y + ', ' + p1.x + ' ' + p1.y;
+            }
+
+            const area = d + ' L ' + pts[pts.length - 1].x + ' ' + (H - padB) + ' L ' + pts[0].x + ' ' + (H - padB) + ' Z';
+
+            const line = document.getElementById('wx-chart-line');
+            const areaEl = document.getElementById('wx-chart-area');
+            if (line) line.setAttribute('d', d);
+            if (areaEl) areaEl.setAttribute('d', area);
+
+            // grid
+            const grid = document.getElementById('wx-chart-grid');
+            if (grid) {
+                grid.innerHTML = '';
+                for (let i = 0; i <= 2; i++) {
+                    const y = padT + (i / 2) * innerH;
+                    const lineEl = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                    lineEl.setAttribute('x1', padL); lineEl.setAttribute('y1', y);
+                    lineEl.setAttribute('x2', W - padR); lineEl.setAttribute('y2', y);
+                    lineEl.setAttribute('stroke', 'rgba(10,10,10,0.18)'); lineEl.setAttribute('stroke-dasharray', '3 4');
+                    grid.appendChild(lineEl);
+                }
+                // min/mid/max labels
+                const vals = [max, (max + min) / 2, min];
+                vals.forEach((v, i) => {
+                    const y = padT + (i / 2) * innerH;
+                    const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    txt.setAttribute('x', padL - 4); txt.setAttribute('y', y + 3);
+                    txt.setAttribute('text-anchor', 'end'); txt.setAttribute('font-size', '9');
+                    txt.setAttribute('font-family', 'Space Mono, monospace'); txt.setAttribute('font-weight', '700');
+                    txt.textContent = Math.round(v) + '°';
+                    grid.appendChild(txt);
+                });
+            }
+
+            // dots every 3h
+            const dots = document.getElementById('wx-chart-dots');
+            if (dots) {
+                dots.innerHTML = '';
+                pts.forEach((p, i) => {
+                    if (i % 3 !== 0 && i !== pts.length - 1) return;
+                    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                    c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); c.setAttribute('r', '3.2');
+                    c.setAttribute('fill', '#FDE047'); c.setAttribute('stroke', '#0A0A0A'); c.setAttribute('stroke-width', '2');
+                    dots.appendChild(c);
+                });
+            }
+
+            // x labels
+            const lab = document.getElementById('wx-chart-labels');
+            if (lab) {
+                lab.innerHTML = '';
+                [0, 6, 12, 18, 23].forEach(i => {
+                    if (i >= pts.length) return;
+                    const p = pts[i];
+                    const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    txt.setAttribute('x', p.x); txt.setAttribute('y', H - 8);
+                    txt.setAttribute('text-anchor', 'middle'); txt.setAttribute('font-size', '9');
+                    txt.setAttribute('font-family', 'Space Mono, monospace'); txt.setAttribute('font-weight', '700');
+                    txt.textContent = labels[i];
+                    lab.appendChild(txt);
+                });
+            }
+
+            const rangeEl = document.getElementById('wx-chart-range');
+            if (rangeEl) rangeEl.textContent = Math.round(max) + '° / ' + Math.round(min) + '°';
+        }
+
+        function renderHourly() {
+            if (!weatherData) return;
+            const hourly = weatherData.hourly;
+            const now = new Date();
+            const currentHourStr = wxJakartaDateStr(now) + 'T' + String(now.getHours()).padStart(2, '0') + ':00';
+            let startIdx = hourly.time.findIndex(t => t >= currentHourStr);
+            if (startIdx < 0) startIdx = 0;
+
+            const container = document.getElementById('wx-hourly');
+            if (!container) return;
+            container.innerHTML = '';
+            for (let i = 0; i < 8; i++) {
+                const idx = startIdx + i;
+                if (idx >= hourly.time.length) break;
+                const time = hourly.time[idx];
+                const temp = hourly.temperature_2m[idx];
+                const prob = hourly.precipitation_probability[idx];
+                const info = wxInfo(hourly.weather_code[idx], true);
+                const hour = time.slice(11, 13);
+                const card = document.createElement('div');
+                card.className = 'wx-hour shrink-0 bg-white border-2 border-black rounded-lg p-2 text-center min-w-[62px] shadow-[2px_2px_0_#000]';
+                card.innerHTML = '<div class="font-mono text-[9px] font-bold">' + hour + ':00</div>' +
+                    '<div class="text-lg leading-none mt-1">' + info.emoji + '</div>' +
+                    '<div class="font-display font-bold text-sm mt-1">' + Math.round(temp) + '°</div>' +
+                    '<div class="font-mono text-[9px] opacity-70">💧' + (prob || 0) + '%</div>';
+                container.appendChild(card);
+            }
+        }
+
+        function renderDaily() {
+            if (!weatherData) return;
+            const daily = weatherData.daily;
+            const container = document.getElementById('wx-daily');
+            if (!container) return;
+            container.innerHTML = '';
+            const dayNames = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+            for (let i = 0; i < daily.time.length; i++) {
+                const d = new Date(daily.time[i] + 'T00:00:00');
+                const info = wxInfo(daily.weather_code[i], true);
+                const card = document.createElement('div');
+                card.className = 'wx-day bg-white border-2 border-black rounded-lg p-2 text-center shadow-[2px_2px_0_#000]';
+                card.innerHTML = '<div class="font-mono text-[9px] font-bold uppercase">' + (i === 0 ? 'HARI INI' : dayNames[d.getDay()]) + '</div>' +
+                    '<div class="text-xl leading-none mt-1">' + info.emoji + '</div>' +
+                    '<div class="font-display font-bold text-xs mt-1">' + Math.round(daily.temperature_2m_max[i]) + '° / ' + Math.round(daily.temperature_2m_min[i]) + '°</div>' +
+                    '<div class="font-mono text-[9px] opacity-70 mt-0.5">💧' + (daily.precipitation_probability_max[i] || 0) + '%</div>';
+                container.appendChild(card);
+            }
+        }
+
+        function renderPrayer() {
+            if (!prayerTimings) return;
+            const list = document.getElementById('prayer-list');
+            if (!list) return;
+            list.innerHTML = '';
+            const items = [
+                { key: 'Fajr', label: 'SUBUH', icon: '🌄' },
+                { key: 'Sunrise', label: 'SYURUK', icon: '🌅' },
+                { key: 'Dhuhr', label: 'DZUHUR', icon: '☀️' },
+                { key: 'Asr', label: 'ASHAR', icon: '🌤️' },
+                { key: 'Maghrib', label: 'MAGHRIB', icon: '🌇' },
+                { key: 'Isha', label: 'ISYA', icon: '🌙' }
+            ];
+            const nowMin = wxNowMinutes();
+            let nextKey = null;
+            let nextMin = null;
+            // find next
+            for (const it of items) {
+                const m = wxTimeToMinutes(prayerTimings[it.key]);
+                if (m === null) continue;
+                if (m > nowMin && (nextMin === null || m < nextMin)) {
+                    nextMin = m;
+                    nextKey = it.key;
+                }
+            }
+            if (nextKey === null) {
+                // all passed -> Fajr tomorrow
+                const fajrMin = wxTimeToMinutes(prayerTimings['Fajr']);
+                nextMin = fajrMin + 24 * 60;
+                nextKey = 'Fajr';
+            }
+
+            items.forEach(it => {
+                const m = wxTimeToMinutes(prayerTimings[it.key]);
+                const row = document.createElement('button');
+                row.type = 'button';
+                row.className = 'prayer-row w-full flex items-center justify-between gap-2 bg-white border-2 border-black rounded px-2 py-1.5 font-mono text-[10px] font-bold shadow-[2px_2px_0_#000] text-left';
+                if (prayerTimings[it.key] && it.key === nextKey) row.classList.add('is-next');
+                if (m !== null && m < nowMin && it.key !== nextKey) row.classList.add('is-past');
+                row.innerHTML = '<span class="flex items-center gap-1.5">' + it.icon + ' ' + it.label + '</span>' +
+                    '<span class="flex items-center gap-1.5">' + (prayerTimings[it.key] ? prayerTimings[it.key].replace(/\s*\(.*\)/, '') : '--:--') + ' <span class="opacity-60">›</span></span>';
+                row.setAttribute('data-prayer', it.key);
+                row.addEventListener('click', () => openPrayerInfo(it.key));
+                list.appendChild(row);
+            });
+
+            const nextItem = items.find(i => i.key === nextKey);
+            const nextEl = document.getElementById('prayer-next');
+            if (nextEl) nextEl.textContent = nextItem ? nextItem.label : '--';
+            window._prayerNextMin = nextMin;
+            updatePrayerCountdown();
+        }
+
+        function updatePrayerCountdown() {
+            if (!window._prayerNextMin) return;
+            const nowMin = wxNowMinutes();
+            let diff = window._prayerNextMin - nowMin;
+            if (diff < 0) diff += 24 * 60;
+            const el = document.getElementById('prayer-countdown');
+            if (el) el.textContent = wxDuration(diff);
+        }
+
+        function updateWeatherClock() {
+            const el = document.getElementById('wx-local-time');
+            if (el) {
+                el.textContent = new Date().toLocaleTimeString('id-ID', { timeZone: WX_TZ, hour: '2-digit', minute: '2-digit', hour12: false });
+            }
+            updatePrayerCountdown();
+        }
+
+        // ==================== END WEATHER ====================
+
+        // ==================== PRAYER INFO (NIAT) ====================
+        const PRAYER_INFO = {
+            Fajr: {
+                name: 'SUBUH',
+                rakaat: '2 RAKAAT',
+                arab: 'أُصَلِّي فَرْضَ الصُّبْحِ رَكْعَتَيْنِ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلَّهِ تَعَالَى',
+                latin: "Ushalli fardha shubhi rak'ataini mustaqbilal qiblati adā'an lillāhi ta'ālā",
+                arti: "Aku niat sholat fardhu Subuh dua rakaat menghadap kiblat, tunai karena Allah Ta'ala.",
+                note: 'Keutamaan: sholat Subuh berjamaah pahalanya seperti haji & umrah. Jangan lewatkan.'
+            },
+            Sunrise: {
+                name: 'SYURUK (TERBIT)',
+                rakaat: 'BUKAN SHOLAT FARDHU',
+                arab: '',
+                latin: '',
+                arti: 'Waktu terbit matahari. Bukan waktu sholat wajib, tetapi setelah ini (±15 menit) bisa dilaksanakan sholat Dhuha (2–12 rakaat).',
+                note: 'Hindari sholat sunnah pada saat matahari terbit hingga naik ±15 menit (kecuali sholat jenazah).'
+            },
+            Dhuhr: {
+                name: 'DZUHUR',
+                rakaat: '4 RAKAAT',
+                arab: 'أُصَلِّي فَرْضَ الظُّهْرِ أَرْبَعَ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلَّهِ تَعَالَى',
+                latin: "Ushalli fardha zhuhri arba'a raka'ātin mustaqbilal qiblati adā'an lillāhi ta'ālā",
+                arti: "Aku niat sholat fardhu Dzuhur empat rakaat menghadap kiblat, tunai karena Allah Ta'ala.",
+                note: 'Dianjurkan berjamaah; jika bepergian boleh dijamak dengan Ashar.'
+            },
+            Asr: {
+                name: 'ASHAR',
+                rakaat: '4 RAKAAT',
+                arab: 'أُصَلِّي فَرْضَ الْعَصْرِ أَرْبَعَ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلَّهِ تَعَالَى',
+                latin: "Ushalli fardha 'ashri arba'a raka'ātin mustaqbilal qiblati adā'an lillāhi ta'ālā",
+                arti: "Aku niat sholat fardhu Ashar empat rakaat menghadap kiblat, tunai karena Allah Ta'ala.",
+                note: 'Termasuk sholat wustha (pertengahan); jangan sampai terlewat (QS. Al-Baqarah: 238).'
+            },
+            Maghrib: {
+                name: 'MAGHRIB',
+                rakaat: '3 RAKAAT',
+                arab: 'أُصَلِّي فَرْضَ الْمَغْرِبِ ثَلَاثَ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلَّهِ تَعَالَى',
+                latin: "Ushalli fardha maghribi thalātha raka'ātin mustaqbilal qiblati adā'an lillāhi ta'ālā",
+                arti: "Aku niat sholat fardhu Maghrib tiga rakaat menghadap kiblat, tunai karena Allah Ta'ala.",
+                note: 'Dikerjakan segera setelah matahari terbenam; disunnahkan berbuka puasa dahulu.'
+            },
+            Isha: {
+                name: 'ISYA',
+                rakaat: '4 RAKAAT',
+                arab: 'أُصَلِّي فَرْضَ الْعِشَاءِ أَرْبَعَ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلَّهِ تَعَالَى',
+                latin: "Ushalli fardha 'isyā'i arba'a raka'ātin mustaqbilal qiblati adā'an lillāhi ta'ālā",
+                arti: "Aku niat sholat fardhu Isya empat rakaat menghadap kiblat, tunai karena Allah Ta'ala.",
+                note: 'Setelah Isya disunnahkan sholat Witir. Boleh dijamak dengan Maghrib.'
+            }
+        };
+
+        function openPrayerInfo(key) {
+            const info = PRAYER_INFO[key];
+            if (!info) return;
+            const titleEl = document.getElementById('prayer-info-title');
+            const timeEl = document.getElementById('prayer-info-time');
+            const rakaatEl = document.getElementById('prayer-info-rakaat');
+            const arabEl = document.getElementById('prayer-info-arab');
+            const latinEl = document.getElementById('prayer-info-latin');
+            const artiEl = document.getElementById('prayer-info-arti');
+            const noteEl = document.getElementById('prayer-info-note');
+            if (titleEl) titleEl.textContent = info.name;
+            if (timeEl) {
+                const t = prayerTimings ? prayerTimings[key] : null;
+                timeEl.textContent = t ? t.replace(/\\s*\\(.*\\)/, '') : '--:--';
+            }
+            if (rakaatEl) rakaatEl.textContent = info.rakaat;
+            if (arabEl) arabEl.textContent = info.arab || '—';
+            if (latinEl) latinEl.textContent = info.latin || '—';
+            if (artiEl) artiEl.textContent = info.arti || '—';
+            if (noteEl) {
+                noteEl.textContent = info.note || '';
+                noteEl.classList.toggle('hidden', !info.note);
+            }
+            const modal = document.getElementById('prayer-info-modal');
+            if (modal) {
+                modal.classList.add('is-open');
+                modal.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closePrayerInfo() {
+            const modal = document.getElementById('prayer-info-modal');
+            if (!modal || !modal.classList.contains('is-open')) return;
+            modal.classList.remove('is-open');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+
+        // ==================== END PRAYER INFO ====================
+
         // Initialize App
         window.addEventListener('DOMContentLoaded', () => {
             applyTheme(localStorage.getItem(THEME_KEY) || (themeMedia.matches ? 'dark' : 'light'), false, false);
@@ -2624,7 +3370,22 @@
             initCursor();
             initBackToTop();
             initNavSpy();
+            loadWeather(false);
+            const prayerClose = document.getElementById('prayer-info-close');
+            if (prayerClose) prayerClose.addEventListener('click', closePrayerInfo);
+            const prayerBackdrop = document.getElementById('prayer-info-backdrop');
+            if (prayerBackdrop) prayerBackdrop.addEventListener('click', closePrayerInfo);
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    const pm = document.getElementById('prayer-info-modal');
+                    if (pm && pm.classList.contains('is-open')) closePrayerInfo();
+                }
+            });
             setInterval(updateLiveClock, 50);
+            setInterval(updateWeatherClock, 1000);
+            setInterval(function () { loadWeather(true); }, 15 * 60 * 1000);
+            const wxRefresh = document.getElementById('wx-refresh');
+            if (wxRefresh) wxRefresh.addEventListener('click', function () { loadWeather(true); });
             if (themeMedia.addEventListener) {
                 themeMedia.addEventListener('change', function (e) {
                     if (!localStorage.getItem(THEME_KEY)) applyTheme(e.matches ? 'dark' : 'light', false, false);
